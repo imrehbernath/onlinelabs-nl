@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
 import { TURNSTILE_SITE_KEY, SECURITY_API_URL, SCAN_CONSENT_TEXT } from '@/app/lib/securityScan';
+import { checkBusinessEmail, BUSINESS_EMAIL_MESSAGE } from '@/app/lib/businessEmail';
 
 /**
  * Publieke beveiligingsscan: toestemming en Turnstile, dan POST /api/public-scan op security.onlinelabs.nl.
@@ -93,6 +94,7 @@ export default function SecurityScanResult({ initialDomain = '' }) {
   const [leadDone, setLeadDone] = useState(false);
 
   const resultRef = useRef(null);
+  const leadShownAt = useRef(0);
   const onScanToken = useCallback((t) => setScanToken(t), []);
   const onLeadToken = useCallback((t) => setLeadToken(t), []);
 
@@ -106,6 +108,7 @@ export default function SecurityScanResult({ initialDomain = '' }) {
     setScanning(false);
     setScanReset((n) => n + 1);
     if (!r.ok) { setScanError(r.message); return; }
+    leadShownAt.current = Date.now();
     setResult(r.data);
     setDomain(r.data.domain);
     try {
@@ -119,12 +122,22 @@ export default function SecurityScanResult({ initialDomain = '' }) {
   async function sendLead(e) {
     e.preventDefault();
     setLeadError('');
+    const mail = checkBusinessEmail(lead.email);
+    if (mail === 'free') { setLeadError(BUSINESS_EMAIL_MESSAGE); return; }
     if (!leadToken) { setLeadError('Wacht even tot de beveiligingscontrole klaar is.'); return; }
     setSending(true);
     const r = await post('/api/public-lead', { scanId: result.id, ...lead, turnstileToken: leadToken });
-    setSending(false);
     setLeadReset((n) => n + 1);
-    if (!r.ok) { setLeadError(r.message); return; }
+    if (!r.ok) { setSending(false); setLeadError(r.message); return; }
+    // Aanvraag voorbeeldrapport: melding voor Imre en bevestiging voor de aanvrager (de lead staat al in de scanner)
+    try {
+      await fetch('/api/voorbeeldrapport', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: lead.email.trim(), name: lead.name.trim(), domain: result.domain, source: 'scan', company_website: e.target.company_website?.value || '', form_rendered_at: leadShownAt.current }),
+      });
+    } catch {}
+    setSending(false);
     setLeadDone(true);
   }
 
@@ -204,7 +217,7 @@ export default function SecurityScanResult({ initialDomain = '' }) {
                 ))}
               </dl>
             )}
-            <ul className="divide-y divide-gray-200 border-y border-gray-200 mb-12">
+            <ul className="divide-y divide-gray-200 border-y border-gray-200 mb-8">
               {result.categories.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-4 py-4">
                   <span className="text-lg font-semibold text-gray-900">{c.name}</span>
@@ -212,22 +225,26 @@ export default function SecurityScanResult({ initialDomain = '' }) {
                 </li>
               ))}
             </ul>
+            <div className="border-l-4 border-[#376eb5] pl-5 mb-12">
+              <p className="text-lg font-semibold text-gray-900 mb-1">Dit is een scan op hoofdlijnen.</p>
+              <p className="text-base lg:text-lg text-gray-600 leading-relaxed">We kijken hier alleen naar wat elke bezoeker van buiten ziet. Onze volledige scan is veel uitgebreider: met toestemming kijken we ook binnen in je website en op de server. Gaan we ermee aan de slag, dan werken we naar een A.</p>
+            </div>
           </div>
 
           <div className="border-t-2 border-gray-900 pt-8">
             <h2 className="font-serif text-2xl lg:text-3xl font-bold text-gray-900 leading-tight mb-3">Wil je weten wat er speelt?</h2>
             {leadDone ? (
-              <p className="text-lg text-gray-700" role="status">Dank je, we hebben je gegevens ontvangen.</p>
+              <p className="text-lg text-gray-700" role="status">Dank je, we hebben je gegevens ontvangen. We sturen je het voorbeeldrapport persoonlijk toe.</p>
             ) : (
               <form onSubmit={sendLead} className="space-y-5" noValidate>
-                <p className="text-lg text-gray-600 leading-relaxed">Laat je gegevens achter. Dan bespreken we welke punten het zijn en wat eerst moet.</p>
+                <p className="text-lg text-gray-600 leading-relaxed">Laat je gegevens achter. Dan bespreken we welke punten het zijn en wat eerst moet, en sturen we je een voorbeeld van het volledige rapport.</p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="lead-name" className="block text-base font-semibold text-gray-900 mb-2">Naam</label>
                     <input id="lead-name" type="text" autoComplete="name" required maxLength={120} value={lead.name} onChange={(e) => setLead({ ...lead, name: e.target.value })} className={input} />
                   </div>
                   <div>
-                    <label htmlFor="lead-email" className="block text-base font-semibold text-gray-900 mb-2">E-mailadres</label>
+                    <label htmlFor="lead-email" className="block text-base font-semibold text-gray-900 mb-2">Zakelijk e-mailadres</label>
                     <input id="lead-email" type="email" autoComplete="email" required maxLength={200} value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} className={input} />
                   </div>
                   <div>
@@ -239,6 +256,8 @@ export default function SecurityScanResult({ initialDomain = '' }) {
                   <input type="checkbox" checked={lead.contactRequested} onChange={(e) => setLead({ ...lead, contactRequested: e.target.checked })} className="mt-1 w-5 h-5 flex-shrink-0 accent-[#376eb5]" />
                   <span>Neem contact met me op over de uitslag.</span>
                 </label>
+                {/* Honeypot: onzichtbaar en niet tabbaar, alleen bots vullen dit in */}
+                <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] w-px h-px opacity-0" />
                 <Turnstile action="public-lead" onToken={onLeadToken} resetKey={leadReset} />
                 <div aria-live="polite">{leadError && <p className="text-base text-red-700">{leadError}</p>}</div>
                 <button type="submit" disabled={sending} className="h-14 px-8 rounded-xl bg-[#376eb5] text-white font-semibold text-lg hover:bg-[#2d5a94] transition-colors disabled:opacity-60 disabled:cursor-wait">

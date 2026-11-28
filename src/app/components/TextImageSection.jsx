@@ -17,7 +17,8 @@ export default function TextImageSection({
   background = 'white',
   imageCaption = null,
   imageCaptionLink = null,
-  variant = 'photo'
+  variant = 'photo',
+  children = null // optionele inhoud onder de tekst (bijv. een formulier); alleen in de opmaak met afbeelding
 }) {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -338,6 +339,8 @@ export default function TextImageSection({
                   dangerouslySetInnerHTML={{ __html: processedContent }}
                 />
               )}
+
+              {children}
             </div>
 
             {/* Media Column */}

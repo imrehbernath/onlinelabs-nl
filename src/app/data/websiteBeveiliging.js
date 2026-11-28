@@ -139,7 +139,7 @@ const websiteBeveiliging = {
         "variant": "document",
         "subheading": null,
         "title": "Zo ziet je rapport eruit.",
-        "content": "<p>Na de scan krijg je een rapport in gewone taal. Bovenaan staan het cijfer en de score per onderdeel, daarna wat we eerst oppakken en per punt wat het is en wat we eraan doen.</p>\n<p><a href=\"#scan\">Scan je website en vraag je eigen rapport aan</a></p>",
+        "content": "<p>Na de scan krijg je een rapport in gewone taal. Bovenaan staan het cijfer en de score per onderdeel, daarna wat we eerst oppakken en per punt wat het is en wat we eraan doen.</p>",
         "mediaType": "image",
         "image": {
           "node": {
@@ -155,7 +155,8 @@ const websiteBeveiliging = {
         "videoMp4": null,
         "imageCaption": null,
         "imageCaptionLink": null,
-        "background": "white"
+        "background": "white",
+        "form": "voorbeeldrapport"
       },
       {
         "__typename": "ServiceDetailsPageSectionsFaqLayout",

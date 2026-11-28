@@ -17,6 +17,7 @@ import { getServiceBySlug, getHomepageSettings, getAllServices, getTestimonials 
 import he from 'he';
 import websiteBeveiliging from '@/app/data/websiteBeveiliging';
 import SecurityScanBlock from '@/app/components/SecurityScanBlock';
+import VoorbeeldrapportForm from '@/app/components/VoorbeeldrapportForm';
 import { SCAN_ENABLED } from '@/app/lib/securityScan';
 
 // Skills-pagina's waarvan de inhoud vast in de code staat. Voor deze slugs
@@ -585,7 +586,9 @@ export default async function ServiceDetailPage({ params }) {
                 background={getBackgroundValue(section, 'background', 'white')}
                 imageCaption={section.imageCaption}
                 imageCaptionLink={section.imageCaptionLink}
-              />
+              >
+                {section.form === 'voorbeeldrapport' && <VoorbeeldrapportForm />}
+              </TextImageSection>
             );
           }
 

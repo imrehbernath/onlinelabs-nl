@@ -8,5 +8,9 @@ initBotId({
       path: '/api/contact',
       method: 'POST',
     },
+    {
+      path: '/api/voorbeeldrapport',
+      method: 'POST',
+    },
   ],
 });
