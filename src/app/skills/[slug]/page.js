@@ -387,8 +387,7 @@ export default async function ServiceDetailPage({ params }) {
       subtitle: heroSection.subtitle || '',
       description: heroSection.description || '',
       ctaText: heroSection.ctaText || 'Neem contact op',
-      // Met het scanblok wijst de primaire knop naar het scanformulier
-      ctaUrl: PAGE_OPTIONS[slug]?.scanBlock && SCAN_ENABLED ? '#scan' : (heroSection.ctaurl || '/contact'),
+      ctaUrl: heroSection.ctaurl || '/contact',
       secondaryCtaText: heroSection.secondaryCtaText || '',
       secondaryCtaUrl: heroSection.secondaryctaurl || '',
       serviceColor: 'green'
@@ -547,10 +546,11 @@ export default async function ServiceDetailPage({ params }) {
         secondaryCtaUrl={heroData.secondaryCtaUrl}
         serviceColor={heroData.serviceColor || "green"}
         plainEyebrow={!!pageOptions.plainEyebrow}
-      />
-
-      {/* Publieke beveiligingsscan direct onder de hero (alleen als de scan aan staat) */}
-      {pageOptions.scanBlock && SCAN_ENABLED && <SecurityScanBlock />}
+        minimal={!!(pageOptions.scanBlock && SCAN_ENABLED)}
+      >
+        {/* Publieke beveiligingsscan in de hero, in plaats van knoppen, trustregel en scrollpijl */}
+        {pageOptions.scanBlock && SCAN_ENABLED && <SecurityScanBlock inHero />}
+      </ServiceHero>
 
       {/* Flexible Content - Page Sections */}
       {pageSections && pageSections.length > 0 ? (

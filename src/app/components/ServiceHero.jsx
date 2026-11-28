@@ -11,7 +11,9 @@ export default function ServiceHero({
   secondaryCtaText,
   secondaryCtaUrl,
   serviceColor = 'green',
-  plainEyebrow = false // true: subtitle als gewone <p>, zonder pill en vinkje
+  plainEyebrow = false, // true: subtitle als gewone <p>, zonder pill en vinkje
+  minimal = false, // true: geen knoppen, geen trustregel en geen scrollpijl onder de intro
+  children = null // optionele inhoud direct onder de intro (bijv. een formulier)
 }) {
   // REMOVED: useState + useEffect voor hydration-based reveal
   // Animaties zijn nu pure CSS - start direct bij page load
@@ -372,6 +374,10 @@ export default function ServiceHero({
             {description}
           </p>
           
+          {/* Eigen inhoud onder de intro (zonder reveal-animatie: direct zichtbaar) */}
+          {children}
+
+          {!minimal && (<>
           {/* CTAs */}
           <div className="service-hero-reveal service-hero-reveal-3 flex flex-col sm:flex-row gap-4 justify-center mb-12">
             {renderLink(ctaUrl, ctaText, true)}
@@ -399,6 +405,7 @@ export default function ServiceHero({
               </svg>
             </div>
           </div>
+          </>)}
         </div>
       </section>
     </>
