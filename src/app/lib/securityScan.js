@@ -4,7 +4,7 @@
 
 // Publieke sitekey van de Cloudflare Turnstile-widget (mag in de code; de geheime sleutel staat
 // alleen in Vercel bij onlinelabs-security). Leeg = scan uit: geen blok, geen scanpagina.
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGXUR4X3mgWBZPbL';
 
 export const SCAN_ENABLED = TURNSTILE_SITE_KEY !== '';
 
