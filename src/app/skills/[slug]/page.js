@@ -16,6 +16,8 @@ import { notFound } from 'next/navigation';
 import { getServiceBySlug, getHomepageSettings, getAllServices, getTestimonials } from '@/app/lib/wordpress';
 import he from 'he';
 import websiteBeveiliging from '@/app/data/websiteBeveiliging';
+import SecurityScanBlock from '@/app/components/SecurityScanBlock';
+import { SCAN_ENABLED } from '@/app/lib/securityScan';
 
 // Skills-pagina's waarvan de inhoud vast in de code staat. Voor deze slugs
 // wordt WordPress niet bevraagd; staat er toch een item in WordPress, dan wint de code.
@@ -38,6 +40,7 @@ const PAGE_OPTIONS = {
     plainEyebrow: true,
     hideCtaTrust: true,
     plainLists: true,
+    scanBlock: true,
     anchors: { 'Wat we doen om je website te beveiligen.': 'wat-we-doen' },
     ogImageAlt: 'Website beveiliging bij OnlineLabs: scannen, beveiligen en bewaken',
     schemaGraph: true,
@@ -384,7 +387,8 @@ export default async function ServiceDetailPage({ params }) {
       subtitle: heroSection.subtitle || '',
       description: heroSection.description || '',
       ctaText: heroSection.ctaText || 'Neem contact op',
-      ctaUrl: heroSection.ctaurl || '/contact',
+      // Met het scanblok wijst de primaire knop naar het scanformulier
+      ctaUrl: PAGE_OPTIONS[slug]?.scanBlock && SCAN_ENABLED ? '#scan' : (heroSection.ctaurl || '/contact'),
       secondaryCtaText: heroSection.secondaryCtaText || '',
       secondaryCtaUrl: heroSection.secondaryctaurl || '',
       serviceColor: 'green'
@@ -544,6 +548,9 @@ export default async function ServiceDetailPage({ params }) {
         serviceColor={heroData.serviceColor || "green"}
         plainEyebrow={!!pageOptions.plainEyebrow}
       />
+
+      {/* Publieke beveiligingsscan direct onder de hero (alleen als de scan aan staat) */}
+      {pageOptions.scanBlock && SCAN_ENABLED && <SecurityScanBlock />}
 
       {/* Flexible Content - Page Sections */}
       {pageSections && pageSections.length > 0 ? (
