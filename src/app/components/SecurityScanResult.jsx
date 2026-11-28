@@ -173,12 +173,37 @@ export default function SecurityScanResult({ initialDomain = '' }) {
             <p className="text-base text-gray-500 mb-8">
               Gescand op {scannedAt}.{result.cached ? ' Een domein wordt hooguit één keer per dag gescand; dit is de uitslag van die scan.' : ''}
             </p>
-            <div className="flex items-end gap-6 border-t-2 border-gray-900 pt-6 mb-10">
-              <p className={`font-serif text-7xl lg:text-8xl font-bold leading-none ${GRADE_COLORS[result.grade] || 'text-gray-900'}`}>{result.grade}</p>
-              <p className="text-lg text-gray-700 pb-2">
-                {result.score === null ? 'Geen cijfer: een firewall hield de scan tegen.' : <>Score <strong className="text-gray-900">{result.score}</strong> van 100</>}
-              </p>
+            <div className="flex items-start gap-6 border-t-2 border-gray-900 pt-6 mb-8">
+              <p className={`font-serif text-7xl lg:text-8xl font-bold leading-none flex-shrink-0 ${GRADE_COLORS[result.grade] || 'text-gray-900'}`}>{result.grade}</p>
+              <div className="pt-1">
+                {result.gradeLabel && (
+                  <p className="text-xl lg:text-2xl font-semibold text-gray-900 leading-snug mb-2">{result.gradeLabel}</p>
+                )}
+                <p className="text-base lg:text-lg text-gray-600 leading-relaxed">
+                  {result.score === null
+                    ? 'Geen cijfer: een firewall hield de scan tegen.'
+                    : result.capped
+                      ? 'Het cijfer is lager door een kritiek punt. Dat bespreken we persoonlijk.'
+                      : `Gebaseerd op de zes beveiligingsheaders die bepalen hoe de browser bezoekers beschermt: ${result.score} van 100 punten.`}
+                </p>
+              </div>
             </div>
+            {result.counts && (
+              <dl className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-6 mb-10">
+                {[
+                  ['Kritiek', result.counts.critical, result.counts.critical > 0 ? 'text-red-700' : 'text-gray-900'],
+                  ['Aandachtspunten', result.counts.warning, result.counts.warning > 0 ? 'text-amber-700' : 'text-gray-900'],
+                  ['Adviezen', result.counts.advice, 'text-[#376eb5]'],
+                  ['In orde', result.counts.safe, 'text-gray-900'],
+                  ['Niet gemeten', result.counts.notMeasured, 'text-gray-500'],
+                ].map(([label, n, color]) => (
+                  <div key={label} className="flex flex-col border-t border-gray-200 pt-3">
+                    <dt className="order-2 mt-2 text-sm text-gray-600">{label}</dt>
+                    <dd className={`order-1 font-serif text-4xl font-bold leading-none ${color}`}>{n}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <ul className="divide-y divide-gray-200 border-y border-gray-200 mb-12">
               {result.categories.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-4 py-4">
