@@ -75,10 +75,9 @@ const websiteBeveiliging = {
             "title": "Scan en nulmeting.",
             "description": "We beginnen met een beveiligingsscan. Je krijgt een cijfer van A+ tot F, een lijst met wat eerst moet en een rapport in gewone taal.",
             "details": [
-              "Passieve scan: wat elke bezoeker van buiten kan zien",
-              "Volledige scan, met toestemming van de eigenaar",
-              "Malware-scan van maximaal 20 pagina's, op spam en verborgen doorverwijzingen",
-              "Binnenkant-scan via de server: plugins, gewijzigde bestanden en beheerders"
+              "Een cijfer en een score per onderdeel.",
+              "Een lijst in volgorde van urgentie.",
+              "Per punt wat het is, wat er kan gebeuren en wat we eraan doen."
             ]
           },
           {
@@ -86,25 +85,28 @@ const websiteBeveiliging = {
             "title": "Toegang en software.",
             "description": "De meeste hacks beginnen bij een oude plugin of een zwakke inlog. Bij WordPress beveiliging kijken we daarom eerst wie er mag inloggen en of de kern, thema's en plugins up-to-date zijn.",
             "details": [
-              "Beheerders en inlogbeveiliging",
-              "WordPress-versie, thema's en plugins",
-              "Bekende kwetsbaarheden en verouderde scripts"
+              "Inlogpagina, gebruikersnamen, formulieren en beheerders.",
+              "WordPress of andere software, plug-ins, thema's en bibliotheken."
             ]
           },
           {
             "id": 3,
             "title": "Malware en hacksporen.",
             "description": "We zoeken naar wat er niet hoort te staan: spampagina's, verborgen doorverwijzingen en onbekende beheerders.",
-            "details": []
+            "details": [
+              "Malware en spam.",
+              "Gewijzigde bestanden.",
+              "Zwarte lijsten voor malware en phishing."
+            ]
           },
           {
             "id": 4,
             "title": "Verbinding en firewall.",
             "description": "Je site moet veilig praten met bezoekers. We controleren HTTPS, security headers en firewall-instellingen.",
             "details": [
-              "HTTPS en SSL-certificaat",
-              "Security headers",
-              "Firewall en toegangsregels"
+              "HTTPS en certificaat.",
+              "Verouderde versleuteling (TLS 1.0 en 1.1).",
+              "Firewall, cookies en subdomeinen."
             ]
           },
           {
@@ -112,9 +114,9 @@ const websiteBeveiliging = {
             "title": "Bestanden, domein en e-mail.",
             "description": "Een vergeten back-upbestand of een open configuratiebestand is een open deur. Ook je domein en e-mail horen erbij.",
             "details": [
-              "Configuratie-, back-up- en databasebestanden die niet publiek horen te zijn",
-              "Domeininstellingen (DNS)",
-              "E-mailbeveiliging van je domein"
+              "Gevoelige bestanden, geheime sleutels en instellingen.",
+              "Bescherming tegen nagemaakte mail (SPF, DKIM en DMARC).",
+              "DNSSEC en registratie."
             ]
           },
           {
@@ -122,13 +124,38 @@ const websiteBeveiliging = {
             "title": "Back-up en herstel.",
             "description": "Gaat er toch iets mis, dan wil je snel terug naar een schone versie. We controleren of er back-ups zijn en of ze bruikbaar zijn.",
             "details": [
-              "Back-ups op een andere plek",
-              "Controle dat terugzetten werkt",
-              "Vaste volgorde voor herstel bij een incident"
+              "Externe back-up buiten de hosting.",
+              "Een getest herstelplan."
             ]
           }
         ],
-        "footerHtml": "Liever zelf aan de slag met WordPress? Lees <a href=\"/blog/wordpress-website-beveiligen\">WordPress beveiligen: 10 tips tegen hackers</a>."
+        "footerHtml": "Liever zelf aan de slag met WordPress? Lees <a href=\"/blog/wordpress-website-beveiligen\">WordPress beveiligen: 10 tips tegen hackers</a>.",
+        "detailsHeading": "Wat we controleren",
+        "stableHeight": true
+      },
+      {
+        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
+        "layout": "image-right",
+        "variant": "document",
+        "subheading": null,
+        "title": "Zo ziet je rapport eruit.",
+        "content": "<p>Na de scan krijg je een rapport in gewone taal. Bovenaan staan het cijfer en de score per onderdeel, daarna wat we eerst oppakken en per punt wat het is en wat we eraan doen.</p>\n<p><a href=\"#scan\">Scan je website en vraag je eigen rapport aan</a></p>",
+        "mediaType": "image",
+        "image": {
+          "node": {
+            "sourceUrl": "/images/voorbeeld-beveiligingsrapport.webp",
+            "altText": "Voorbeeld van een beveiligingsrapport van OnlineLabs voor voorbeeld.nl",
+            "mediaDetails": {
+              "width": 1600,
+              "height": 2263
+            }
+          }
+        },
+        "videoWebm": null,
+        "videoMp4": null,
+        "imageCaption": null,
+        "imageCaptionLink": null,
+        "background": "white"
       },
       {
         "__typename": "ServiceDetailsPageSectionsFaqLayout",

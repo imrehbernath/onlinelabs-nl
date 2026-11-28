@@ -109,6 +109,8 @@ export default function TextImageSection({
   
   const isTextOnly = layout === 'text-only';
   
+  // 'document': een pagina (bijv. een rapport) onbijgesneden in de eigen verhouding, lichte schaduw, geen kader of blob
+  const isDocument = variant === 'document';
   const isInfographic = variant === 'infographic' || 
     image?.altText?.toLowerCase().includes('infographic') ||
     image?.sourceUrl?.toLowerCase().includes('infographic');
@@ -339,13 +341,13 @@ export default function TextImageSection({
             </div>
 
             {/* Media Column */}
-            <div className={`media-reveal relative order-1 ${isInfographic ? 'lg:h-auto' : 'lg:h-[760px]'} ${
+            <div className={`media-reveal relative order-1 ${isInfographic || isDocument ? 'lg:h-auto' : 'lg:h-[760px]'} ${
               layout === 'image-left' ? 'lg:order-1' : 'lg:order-2'
             } ${isVisible ? 'visible' : ''}`}>
               
               {/* Morphing Blob - only for photo variant */}
               {/* Wrapper handles parallax, inner div handles morph animation */}
-              {!isInfographic && (
+              {!isInfographic && !isDocument && (
                 <div 
                   className="hidden lg:block absolute"
                   style={{
@@ -392,7 +394,7 @@ export default function TextImageSection({
               )}
 
               {/* Image - Photo variant */}
-              {!video && image && !isInfographic && (
+              {!video && image && !isInfographic && !isDocument && (
                 <>
                   <div 
                     className="media-card-enhanced relative w-[85%] mx-auto aspect-[346/514] lg:absolute lg:top-[15%] lg:left-[8%] lg:w-[54%] lg:translate-x-0 rounded-xl overflow-hidden group z-20"
@@ -432,6 +434,23 @@ export default function TextImageSection({
                     </div>
                   )}
                 </>
+              )}
+
+              {/* Image - Document variant: eigen verhouding (width/height uit de data), geen CLS */}
+              {!video && image && isDocument && (
+                <div className="relative w-full flex justify-center">
+                  <Image
+                    src={image.sourceUrl}
+                    alt={image.altText || title}
+                    width={image.width || 1600}
+                    height={image.height || 2263}
+                    className="w-[90%] sm:w-[75%] lg:w-full max-w-[520px] h-auto rounded-md"
+                    style={{ boxShadow: '0 10px 40px rgba(15, 23, 42, 0.12)' }}
+                    priority={false}
+                    quality={85}
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 75vw, 520px"
+                  />
+                </div>
               )}
 
               {/* Image - Infographic variant */}

@@ -10,7 +10,9 @@ export default function ServicesListSection({
   background = 'beige',
   id = undefined,
   checkIcons = true, // false: een rustig bolletje in plaats van een vinkje voor de lijstpunten
-  footer = null // optionele regel onder de tabs, bijvoorbeeld een link
+  footer = null, // optionele regel onder de tabs, bijvoorbeeld een link
+  detailsHeading = null, // optioneel kopje boven de lijstpunten, bijv. "Wat we controleren"
+  stableHeight = false // true: rechterpaneel zo hoog als de langste tab, zodat het niet verspringt
 }) {
   
   const backgroundClasses = {
@@ -111,6 +113,47 @@ export default function ServicesListSection({
     setExpandedAccordion(expandedAccordion === serviceId ? null : serviceId);
   };
 
+  // Rechterpaneel van een dienst (desktop)
+  const renderPanel = (s) => (
+            <div className="bg-[#FAFAF8] border-2 border-gray-200 rounded-2xl p-8 lg:p-10 h-full min-h-[500px] flex flex-col">
+              
+              {/* Service Title */}
+              <h3 className="font-serif text-2xl lg:text-3xl font-bold text-gray-900 mb-6 leading-tight tracking-tight">
+                {s.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-lg lg:text-xl text-gray-600 leading-relaxed mb-8">
+                {s.description}
+              </p>
+
+              {/* Details List */}
+              {s.details && s.details.length > 0 && (
+                <div className="space-y-4 flex-grow">
+                  {detailsHeading && (
+                    <h4 className="text-lg lg:text-xl font-semibold text-gray-900">{detailsHeading}</h4>
+                  )}
+                  <ul className="space-y-3">
+                    {s.details.map((detail, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        {checkIcons ? (
+                        <svg className="w-6 h-6 text-[#376eb5] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        ) : (
+                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3" />
+                        )}
+                        <span className="text-gray-700 text-base lg:text-lg leading-relaxed">
+                          {detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+  );
+
   return (
     <section id={id} className={`py-16 lg:py-24 ${bgClass}${id ? ' scroll-mt-24' : ''}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,6 +206,9 @@ export default function ServicesListSection({
                       {service.description}
                     </p>
                     
+                    {detailsHeading && service.details && service.details.length > 0 && (
+                      <h4 className="text-base font-semibold text-gray-900 mb-3">{detailsHeading}</h4>
+                    )}
                     {service.details && service.details.length > 0 && (
                       <ul className="space-y-2">
                         {service.details.map((detail, index) => (
@@ -236,40 +282,19 @@ export default function ServicesListSection({
 
           {/* RIGHT: Active Service Details */}
           <div className="lg:col-span-7">
-            <div className="bg-[#FAFAF8] border-2 border-gray-200 rounded-2xl p-8 lg:p-10 h-full min-h-[500px] flex flex-col">
-              
-              {/* Service Title */}
-              <h3 className="font-serif text-2xl lg:text-3xl font-bold text-gray-900 mb-6 leading-tight tracking-tight">
-                {activeService.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-lg lg:text-xl text-gray-600 leading-relaxed mb-8">
-                {activeService.description}
-              </p>
-
-              {/* Details List */}
-              {activeService.details && activeService.details.length > 0 && (
-                <div className="space-y-4 flex-grow">
-                  <ul className="space-y-3">
-                    {activeService.details.map((detail, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        {checkIcons ? (
-                        <svg className="w-6 h-6 text-[#376eb5] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        ) : (
-                        <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3" />
-                        )}
-                        <span className="text-gray-700 text-base lg:text-lg leading-relaxed">
-                          {detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            {stableHeight ? (
+              // Alle panelen op dezelfde plek in één grid-cel: de hoogte is die van de langste, alleen de actieve is zichtbaar
+              <div className="grid h-full">
+                {displayServices.map((service) => {
+                  const isActive = activeService.id === service.id;
+                  return (
+                    <div key={service.id} aria-hidden={!isActive} className={`[grid-area:1/1] ${isActive ? '' : 'invisible'}`}>
+                      {renderPanel(service)}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : renderPanel(activeService)}
           </div>
         </div>
 

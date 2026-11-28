@@ -573,7 +573,9 @@ export default async function ServiceDetailPage({ params }) {
                 content={section.content}
                 image={section.image?.node ? {
                   sourceUrl: section.image.node.sourceUrl,
-                  altText: section.image.node.altText
+                  altText: section.image.node.altText,
+                  width: section.image.node.mediaDetails?.width,
+                  height: section.image.node.mediaDetails?.height
                 } : section.image}
                 video={section.mediaType === 'video' ? {
                   webm: section.videoWebm?.node?.mediaItemUrl,
@@ -621,6 +623,8 @@ export default async function ServiceDetailPage({ params }) {
                   services: section.services,
                   id: pageOptions.anchors?.[section.title],
                   checkIcons: !pageOptions.plainLists,
+                  detailsHeading: section.detailsHeading || null,
+                  stableHeight: !!section.stableHeight,
                   footer: section.footerHtml ? (
                     <p
                       className="text-lg text-gray-600 leading-relaxed [&_a]:text-[#376eb5] [&_a]:font-medium hover:[&_a]:underline"
