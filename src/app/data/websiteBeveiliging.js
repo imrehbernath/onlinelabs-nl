@@ -48,48 +48,6 @@ const websiteBeveiliging = {
       },
       {
         "__typename": "ServiceDetailsPageSectionsTextImageLayout",
-        "layout": "image-right",
-        "subheading": null,
-        "title": "Zelf gebouwd, zelf in gebruik.",
-        "content": "<p><a href=\"/auteur/imre-bernath\">Imre Bernáth</a> bouwt sinds 2001 websites en startte OnlineLabs in 2008. Wij beveiligen de websites en de servers van onze klanten en bouwden daar een eigen scantool voor. Die gebruiken we op echte sites.</p>\n<p>Een beveiligingsrapport vol vakjargon helpt niemand. Je krijgt een duidelijk cijfer, een lijst met wat eerst moet en iemand die het ook oplost.</p>",
-        "mediaType": "image",
-        "image": {
-          "node": {
-            "sourceUrl": "https://cdn.onlinelabs.nl/wp-content/uploads/2025/11/Imre-Bernath.webp",
-            "altText": "Imre Bernáth, oprichter van OnlineLabs",
-            "mediaDetails": {
-              "width": 800,
-              "height": 1200
-            }
-          }
-        },
-        "videoWebm": null,
-        "videoMp4": null,
-        "imageCaption": null,
-        "imageCaptionLink": null,
-        "background": "white"
-      },
-      {
-        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
-        "layout": "image-left",
-        "subheading": null,
-        "title": "Meestal is het geen gerichte aanval.",
-        "content": "<p>De meeste sites worden niet uitgekozen. Geautomatiseerde scripts zoeken het hele internet af naar oude plugins, zwakke wachtwoorden en open bestanden. Een kleine site met een verouderde plugin is net zo gemakkelijk als een grote.</p>",
-        "mediaType": "image",
-        "image": {
-          "node": {
-            "sourceUrl": "https://cdn.onlinelabs.nl/wp-content/uploads/2025/12/SEO-specialist-aan-het-werk.webp",
-            "altText": "Website beveiliging bij OnlineLabs: scannen, beveiligen en bewaken"
-          }
-        },
-        "videoWebm": null,
-        "videoMp4": null,
-        "imageCaption": null,
-        "imageCaptionLink": null,
-        "background": "beige"
-      },
-      {
-        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
         "layout": "text-only",
         "subheading": null,
         "title": "Niet beloofd, gemeten.",
