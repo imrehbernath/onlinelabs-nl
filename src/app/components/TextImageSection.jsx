@@ -18,7 +18,8 @@ export default function TextImageSection({
   imageCaption = null,
   imageCaptionLink = null,
   variant = 'photo',
-  children = null // optionele inhoud onder de tekst (bijv. een formulier); alleen in de opmaak met afbeelding
+  children = null, // optionele inhoud onder de tekst (bijv. een formulier); alleen in de opmaak met afbeelding
+  showScrollArrow = true // false: geen stuiterende pijl onderaan de sectie
 }) {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -503,6 +504,7 @@ export default function TextImageSection({
         </div>
 
         {/* Animated Scroll Arrow */}
+        {showScrollArrow && (
         <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 flex justify-center transition-opacity duration-700 ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`} style={{ transitionDelay: '0.5s' }}>
@@ -510,6 +512,7 @@ export default function TextImageSection({
             <ArrowDown className="w-6 h-6 text-gray-400" strokeWidth={2} />
           </div>
         </div>
+        )}
       </section>
     </>
   );

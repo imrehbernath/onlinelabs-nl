@@ -44,6 +44,7 @@ const PAGE_OPTIONS = {
     scanBlock: true, // scanblok (id="scan") als eigen sectie direct onder de hero
     hideHeroTrust: true, // geen trustregel en geen scrollpijl in de hero
     plainHeroButtons: true, // heroknoppen zonder pijl, tekst breekt niet af
+    hideScrollArrows: true, // geen stuiterende pijlen onder de tekst+afbeelding-secties
     anchors: { 'Wat we controleren en oplossen.': 'wat-we-doen' },
     ogImageAlt: 'Website beveiliging bij OnlineLabs: scannen, beveiligen en bewaken',
     schemaGraph: true,
@@ -617,6 +618,7 @@ export default async function ServiceDetailPage({ params }) {
                 background={getBackgroundValue(section, 'background', 'white')}
                 imageCaption={section.imageCaption}
                 imageCaptionLink={section.imageCaptionLink}
+                showScrollArrow={!pageOptions.hideScrollArrows}
               >
                 {section.button && (
                   <a
