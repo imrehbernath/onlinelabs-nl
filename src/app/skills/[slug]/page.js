@@ -615,7 +615,7 @@ export default async function ServiceDetailPage({ params }) {
                 {section.button && (
                   <a
                     href={section.button.url}
-                    className="inline-flex items-center justify-center px-8 py-4 bg-[#376eb5] text-white font-semibold text-lg rounded-xl hover:bg-[#2d5a94] transition-colors"
+                    className="inline-flex items-center justify-center w-full sm:w-auto whitespace-nowrap px-6 sm:px-8 py-4 bg-[#376eb5] text-white font-semibold text-base sm:text-lg rounded-xl hover:bg-[#2d5a94] transition-colors"
                   >
                     {section.button.text}
                   </a>

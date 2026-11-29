@@ -441,7 +441,7 @@ export default function TextImageSection({
 
               {/* Image - Document variant: eigen verhouding (width/height uit de data), geen CLS */}
               {!video && image && isDocument && (
-                <div className="relative w-full flex justify-center">
+                <div className="relative w-full flex flex-col items-center">
                   <Image
                     src={image.sourceUrl}
                     alt={image.altText || title}
@@ -453,6 +453,11 @@ export default function TextImageSection({
                     quality={85}
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 75vw, 520px"
                   />
+                  {imageCaption && (
+                    <p className="mt-4 w-[90%] sm:w-[75%] lg:w-full max-w-[520px] text-sm text-gray-500 leading-relaxed text-center">
+                      {imageCaption}
+                    </p>
+                  )}
                 </div>
               )}
 

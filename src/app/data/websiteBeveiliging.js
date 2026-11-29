@@ -70,7 +70,7 @@ const websiteBeveiliging = {
         },
         "videoWebm": null,
         "videoMp4": null,
-        "imageCaption": null,
+        "imageCaption": "Dit is pagina 1 van 7: de samenvatting. Op de pagina's daarna werken we elk punt tot in detail uit.",
         "imageCaptionLink": null,
         "background": "white"
       },
@@ -112,7 +112,7 @@ const websiteBeveiliging = {
         },
         "videoWebm": null,
         "videoMp4": null,
-        "imageCaption": null,
+        "imageCaption": "Dit is pagina 1 van 7: de samenvatting. Op de pagina's daarna werken we elk punt tot in detail uit.",
         "imageCaptionLink": null,
         "background": "gray",
         "form": "voorbeeldrapport",
