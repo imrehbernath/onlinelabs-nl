@@ -30,8 +30,8 @@ const websiteBeveiliging = {
     "featured": false,
     "heroSection": {
       "title": "Website beveiliging.",
-      "subtitle": "Website beveiliging Amsterdam, sinds 2008",
-      "description": "Bijna elke week ligt er weer een website plat of zijn er klantgegevens gestolen. Juist nu moet je je website beveiligen tegen hackers, want een hack oplossen is achteraf duur en vervelend. Met onze beveiligingsscan vinden we de lekken en daarna lossen we ze op, van verouderde plugins tot malware en ontbrekende beveiligingsheaders. Je site gaat naar een A-score, en je tracking en cookiemelding blijven gewoon werken. Vanaf € 350 excl. btw voor een gemiddelde MKB-website tot 40 pagina's.",
+      "subtitle": "Hacks voorkomen, gegevens beschermen",
+      "description": "Bijna elke week wordt er weer een website gehackt en worden klantgegevens gestolen. Beveilig je website tegen hackers voordat het misgaat, want achteraf is het duur en vervelend. Wij vinden de lekken met onze beveiligingsscan, lossen ze op en brengen je site naar een A-score. Tracking en cookiemelding blijven gewoon werken. Vanaf € 350 excl. btw.",
       "image": null,
       "ctaText": "Rapport aanvragen",
       "ctaurl": "#rapport",
