@@ -53,7 +53,13 @@ const PAGE_OPTIONS = {
 // HTML uit een ACF-veld naar platte tekst voor JSON-LD
 function toPlainText(html) {
   if (!html) return '';
-  return he.decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+  // Alleen gewone witruimte samenvoegen: een harde spatie (bijv. in "€ 350") blijft staan,
+  // zodat de FAQ in de structured data precies gelijk is aan de zichtbare tekst
+  // Bloktags worden een spatie, inline tags (zoals een link) verdwijnen zonder spatie: anders
+  // staat er 'onderhoud .' in plaats van 'onderhoud.' en wijkt de FAQ af van de zichtbare tekst
+  return he.decode(
+    html.replace(/<\/?(p|div|br|li|ul|ol|h[1-6]|blockquote|tr|td|th|table)\b[^>]*>/gi, ' ').replace(/<[^>]*>/g, '')
+  ).replace(/[ \t\n\r\f\v]+/g, ' ').trim();
 }
 
 // Helper: Replace WordPress URLs with production URLs

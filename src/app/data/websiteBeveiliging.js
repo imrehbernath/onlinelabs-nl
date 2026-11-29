@@ -10,11 +10,11 @@ const websiteBeveiliging = {
   "uri": "/skills/website-beveiliging/",
   "seo": {
     "title": "Website beveiliging | Naar een A-score | OnlineLabs",
-    "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
+    "description": "Website beveiligen tegen hackers? Wij brengen je site naar een A-score en lossen alle lekken op. Tracking en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
     "canonicalUrl": "https://www.onlinelabs.nl/skills/website-beveiliging",
     "openGraph": {
       "title": "Website beveiliging | Naar een A-score | OnlineLabs",
-      "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
+      "description": "Website beveiligen tegen hackers? Wij brengen je site naar een A-score en lossen alle lekken op. Tracking en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
       "image": {
         "url": "https://cdn.onlinelabs.nl/wp-content/uploads/2025/12/SEO-specialist-aan-het-werk.webp"
       }
@@ -31,7 +31,7 @@ const websiteBeveiliging = {
     "heroSection": {
       "title": "Website beveiliging.",
       "subtitle": "Website beveiliging Amsterdam, sinds 2008",
-      "description": "Website beveiliging die je site naar een A-score brengt. Wij vinden de lekken en lossen ze op, vanaf € 350 excl. btw.",
+      "description": "Bijna elke week ligt er weer een website plat of zijn er klantgegevens gestolen. Juist nu moet je je website beveiligen tegen hackers, want een hack oplossen is achteraf duur en vervelend. Met onze beveiligingsscan vinden we de lekken en daarna lossen we ze op, van verouderde plugins tot malware en ontbrekende beveiligingsheaders. Je site gaat naar een A-score, en je tracking en cookiemelding blijven gewoon werken. Vanaf € 350 excl. btw voor een gemiddelde MKB-website tot 40 pagina's.",
       "image": null,
       "ctaText": "Rapport aanvragen",
       "ctaurl": "#rapport",
@@ -52,9 +52,9 @@ const websiteBeveiliging = {
         "variant": "document",
         "subheading": null,
         "title": "Van een F naar een A.",
-        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op: van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Vanaf € 350 excl. btw, gemiddeld 3 uur werk.</span></li></ul>",
+        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op, van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Vanaf € 350 excl. btw voor een MKB-website tot 40 pagina's.</span></li></ul>",
         "button": {
-          "text": "Vraag het volledige rapport aan",
+          "text": "Rapport aanvragen",
           "url": "#rapport"
         },
         "mediaType": "image",
@@ -218,7 +218,7 @@ const websiteBeveiliging = {
           },
           {
             "question": "Is een beveiligingsplugin genoeg?",
-            "answer": "<p>Een beveiligingsplugin helpt, maar ziet alleen wat binnen de website gebeurt. Je verbinding, firewall, domein, e-mailinstellingen en back-ups liggen erbuiten. Wij kijken naar het geheel, en ook of de plugin zelf is bijgewerkt.</p>"
+            "answer": "<p>Een beveiligingsplugin helpt, maar ziet alleen wat binnen de website gebeurt. Je verbinding, firewall, domein, e-mailinstellingen en back-ups liggen erbuiten. Ook je beveiligingsheaders regelt een beveiligingsplugin meestal niet. Hoe je site daarop scoort, test je zelf op <a href=\"https://securityheaders.com/\" target=\"_blank\" rel=\"noopener\">securityheaders.com</a>. Wij kijken naar het geheel, en ook of de plugin zelf is bijgewerkt.</p>"
           },
           {
             "question": "Kunnen jullie garanderen dat mijn site niet gehackt wordt?",
@@ -230,7 +230,7 @@ const websiteBeveiliging = {
           },
           {
             "question": "Wat kost website beveiliging?",
-            "answer": "<p>Een beveiliging naar een A-score kost vanaf € 350 excl. btw. Gemiddeld zijn we daar 3 uur mee bezig. Heb je meerdere sites of wil je doorlopende controle, dan maken we vooraf een prijs.</p>"
+            "answer": "<p>Vanaf € 350 excl. btw breng je een gemiddelde MKB-website tot 40 pagina's naar een A-score. Gemiddeld zijn we daar 3 uur mee bezig. Is je site groter, heb je meerdere sites of wil je doorlopende controle, dan krijg je vooraf een prijs.</p>"
           },
           {
             "question": "Hoe vaak moet mijn site gescand worden?",
@@ -251,7 +251,7 @@ const websiteBeveiliging = {
     "offer": {
       "price": "350",
       "priceCurrency": "EUR",
-      "description": "vanaf € 350 excl. btw",
+      "description": "excl. btw, MKB-website tot 40 pagina's",
       "minPrice": 350
     }
   }
