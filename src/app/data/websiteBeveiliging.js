@@ -10,11 +10,11 @@ const websiteBeveiliging = {
   "uri": "/skills/website-beveiliging/",
   "seo": {
     "title": "Website beveiliging | Naar een A-score | OnlineLabs",
-    "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. € 350 excl. btw.",
+    "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
     "canonicalUrl": "https://www.onlinelabs.nl/skills/website-beveiliging",
     "openGraph": {
       "title": "Website beveiliging | Naar een A-score | OnlineLabs",
-      "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. € 350 excl. btw.",
+      "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. Vanaf € 350 excl. btw.",
       "image": {
         "url": "https://cdn.onlinelabs.nl/wp-content/uploads/2025/12/SEO-specialist-aan-het-werk.webp"
       }
@@ -31,13 +31,12 @@ const websiteBeveiliging = {
     "heroSection": {
       "title": "Website beveiliging.",
       "subtitle": "Website beveiliging Amsterdam, sinds 2008",
-      "description": "Wij brengen je website naar een A-score. Alle beveiligingsproblemen uit onze uitgebreide scan lossen we op. Je tracking, GA4, Google Tag Manager en cookiemelding blijven gewoon werken.",
+      "description": "Website beveiliging die je site naar een A-score brengt. Wij vinden de lekken en lossen ze op, vanaf € 350 excl. btw.",
       "image": null,
-      "ctaText": "Vraag het volledige rapport aan",
+      "ctaText": "Rapport aanvragen",
       "ctaurl": "#rapport",
-      "secondaryCtaText": "Doe eerst de snelle scan",
-      "secondaryctaurl": "#scan",
-      "note": "Gemiddeld zijn we 3 uur bezig. Dat kost € 350 excl. btw."
+      "secondaryCtaText": "Snelle scan",
+      "secondaryctaurl": "#scan"
     },
     "pageSections": [
       {
@@ -53,7 +52,7 @@ const websiteBeveiliging = {
         "variant": "document",
         "subheading": null,
         "title": "Van een F naar een A.",
-        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op: van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">€ 350 excl. btw, gemiddeld 3 uur werk.</span></li></ul>",
+        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op: van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Vanaf € 350 excl. btw, gemiddeld 3 uur werk.</span></li></ul>",
         "button": {
           "text": "Vraag het volledige rapport aan",
           "url": "#rapport"
@@ -231,7 +230,7 @@ const websiteBeveiliging = {
           },
           {
             "question": "Wat kost website beveiliging?",
-            "answer": "<p>Een beveiliging naar een A-score kost € 350 excl. btw. Gemiddeld zijn we daar 3 uur mee bezig. Heb je meerdere sites of wil je doorlopende controle, dan maken we vooraf een prijs.</p>"
+            "answer": "<p>Een beveiliging naar een A-score kost vanaf € 350 excl. btw. Gemiddeld zijn we daar 3 uur mee bezig. Heb je meerdere sites of wil je doorlopende controle, dan maken we vooraf een prijs.</p>"
           },
           {
             "question": "Hoe vaak moet mijn site gescand worden?",
@@ -252,7 +251,8 @@ const websiteBeveiliging = {
     "offer": {
       "price": "350",
       "priceCurrency": "EUR",
-      "description": "excl. btw"
+      "description": "vanaf € 350 excl. btw",
+      "minPrice": 350
     }
   }
 };

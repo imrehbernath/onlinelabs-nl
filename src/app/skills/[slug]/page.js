@@ -43,6 +43,7 @@ const PAGE_OPTIONS = {
     plainLists: true,
     scanBlock: true, // scanblok (id="scan") als eigen sectie direct onder de hero
     hideHeroTrust: true, // geen trustregel en geen scrollpijl in de hero
+    plainHeroButtons: true, // heroknoppen zonder pijl, tekst breekt niet af
     anchors: { 'Wat we controleren en oplossen.': 'wat-we-doen' },
     ogImageAlt: 'Website beveiliging bij OnlineLabs: scannen, beveiligen en bewaken',
     schemaGraph: true,
@@ -527,7 +528,15 @@ export default async function ServiceDetailPage({ params }) {
             "@type": "Offer",
             "price": service.serviceDetails.offer.price,
             "priceCurrency": service.serviceDetails.offer.priceCurrency,
-            "description": service.serviceDetails.offer.description
+            "description": service.serviceDetails.offer.description,
+            ...(service.serviceDetails.offer.minPrice ? {
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": service.serviceDetails.offer.minPrice,
+                "priceCurrency": service.serviceDetails.offer.priceCurrency,
+                "valueAddedTaxIncluded": false
+              }
+            } : {})
           }
         } : {})
       },
@@ -559,6 +568,7 @@ export default async function ServiceDetailPage({ params }) {
         plainEyebrow={!!pageOptions.plainEyebrow}
         showTrust={!pageOptions.hideHeroTrust}
         showScrollHint={!pageOptions.hideHeroTrust}
+        plainButtons={!!pageOptions.plainHeroButtons}
       >
         {heroData.note && (
           <p className="text-base lg:text-lg font-semibold text-gray-900 -mt-4 mb-10">{heroData.note}</p>

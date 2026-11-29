@@ -15,6 +15,7 @@ export default function ServiceHero({
   minimal = false, // true: geen knoppen, geen trustregel en geen scrollpijl onder de intro
   showTrust = true, // false: geen trustregel onder de knoppen
   showScrollHint = true, // false: geen scrollpijl
+  plainButtons = false, // true: knoppen zonder pijl of icoon, tekst nooit afbreken
   children = null // optionele inhoud direct onder de intro (bijv. een formulier)
 }) {
   // REMOVED: useState + useEffect voor hydration-based reveal
@@ -77,9 +78,11 @@ export default function ServiceHero({
 
   // Render de juiste link component
   const renderLink = (url, text, isPrimary = true) => {
-    const baseClasses = isPrimary
+    const baseClasses = (isPrimary
       ? "inline-flex items-center justify-center px-8 py-4 text-lg text-white font-semibold rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
-      : "inline-flex items-center justify-center px-8 py-4 text-lg bg-white font-semibold rounded-lg border-2 transition-all duration-300";
+      : "inline-flex items-center justify-center px-8 py-4 text-lg bg-white font-semibold rounded-lg border-2 transition-all duration-300")
+      + (plainButtons ? " whitespace-nowrap" : "");
+    const showIcon = isPrimary && !plainButtons;
 
     const primaryStyle = { backgroundColor: brandBlue };
     const secondaryStyle = { borderColor: brandBlue, color: brandBlue };
@@ -114,7 +117,7 @@ export default function ServiceHero({
           onMouseLeave={handleMouseLeave}
         >
           {text}
-          {isPrimary && (
+          {showIcon && (
             <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
@@ -136,7 +139,7 @@ export default function ServiceHero({
           onMouseLeave={handleMouseLeave}
         >
           {text}
-          {isPrimary && (
+          {showIcon && (
             <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
@@ -155,7 +158,7 @@ export default function ServiceHero({
         onMouseLeave={handleMouseLeave}
       >
         {text}
-        {isPrimary && (
+        {showIcon && (
           <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
