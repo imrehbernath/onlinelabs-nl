@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
-import { TURNSTILE_SITE_KEY, SECURITY_API_URL, SCAN_CONSENT_TEXT } from '@/app/lib/securityScan';
+import { TURNSTILE_SITE_KEY, SECURITY_API_URL, SCAN_CONSENT_TEXT, SCAN_CONSENT_STORAGE_KEY, SCAN_CONSENT_MAX_AGE_MS } from '@/app/lib/securityScan';
 import { checkBusinessEmail, BUSINESS_EMAIL_MESSAGE } from '@/app/lib/businessEmail';
 
 /**
@@ -96,10 +96,26 @@ export default function SecurityScanResult({ initialDomain = '' }) {
   const resultRef = useRef(null);
   const leadShownAt = useRef(0);
   const onScanToken = useCallback((t) => setScanToken(t), []);
+
+  // Toestemming gegeven in de hero (klik onder de toestemmingstekst): vinkje aan en zelf starten,
+  // alleen voor datzelfde domein en binnen 5 minuten. Eenmalig: de vlag wordt direct gewist.
+  const [autoStart, setAutoStart] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(SCAN_CONSENT_STORAGE_KEY);
+      sessionStorage.removeItem(SCAN_CONSENT_STORAGE_KEY);
+      const flag = raw ? JSON.parse(raw) : null;
+      if (flag && flag.domain === initialDomain.trim().toLowerCase() && Date.now() - Number(flag.at) < SCAN_CONSENT_MAX_AGE_MS) {
+        setConsent(true);
+        setAutoStart(true);
+      }
+    } catch {}
+  }, [initialDomain]);
   const onLeadToken = useCallback((t) => setLeadToken(t), []);
 
   async function startScan(e) {
-    e.preventDefault();
+    e?.preventDefault();
+    if (scanning) return;
     setScanError('');
     if (!consent) { setScanError('Geef eerst toestemming voor de scan.'); return; }
     if (!scanToken) { setScanError('Wacht even tot de beveiligingscontrole klaar is.'); return; }
@@ -118,6 +134,15 @@ export default function SecurityScanResult({ initialDomain = '' }) {
     } catch {}
     requestAnimationFrame(() => resultRef.current?.focus());
   }
+
+  // Zelf starten zodra Cloudflare een token geeft (meestal onzichtbaar, anders na het vakje)
+  useEffect(() => {
+    if (autoStart && scanToken && !scanning && !result) {
+      setAutoStart(false);
+      startScan();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, scanToken]);
 
   async function sendLead(e) {
     e.preventDefault();
@@ -169,6 +194,7 @@ export default function SecurityScanResult({ initialDomain = '' }) {
           <Turnstile action="public-scan" onToken={onScanToken} resetKey={scanReset} />
           <div aria-live="polite">
             {scanError && <p className="text-base text-red-700 mb-4">{scanError}</p>}
+            {autoStart && !scanning && <p className="text-base text-gray-700 mb-4">De scan van {domain.trim()} start zodra de beveiligingscontrole klaar is.</p>}
             {scanning && <p className="text-base text-gray-700 mb-4">Bezig met scannen van {domain.trim()}. Dit kan tot twee minuten duren.</p>}
           </div>
           <button type="submit" disabled={scanning} className="h-14 px-8 rounded-xl bg-[#376eb5] text-white font-semibold text-lg hover:bg-[#2d5a94] transition-colors disabled:opacity-60 disabled:cursor-wait">

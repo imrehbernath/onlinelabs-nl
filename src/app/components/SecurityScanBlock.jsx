@@ -1,8 +1,19 @@
-import { SCAN_PAGE_PATH } from '@/app/lib/securityScan';
+'use client';
+
+import { SCAN_PAGE_PATH, SCAN_CONSENT_TEXT, SCAN_CONSENT_STORAGE_KEY } from '@/app/lib/securityScan';
+
+// Klik = toestemming (de tekst staat onder de knop): de scanpagina mag dan zelf starten.
+function rememberConsent(e) {
+  try {
+    const domain = String(new FormData(e.currentTarget).get('domein') || '').trim().toLowerCase();
+    if (domain) sessionStorage.setItem(SCAN_CONSENT_STORAGE_KEY, JSON.stringify({ domain, at: Date.now() }));
+  } catch {}
+}
 
 /**
  * Scanblok van /skills/website-beveiliging: kop, uitleg en een gewoon GET-formulier naar de scanpagina.
- * Werkt zonder JavaScript en verspringt niet. Toestemming, Turnstile en de scan zelf gebeuren op de scanpagina.
+ * Werkt zonder JavaScript en verspringt niet. De toestemmingstekst staat onder de knop: met JavaScript start
+ * de scanpagina daarna zelf; zonder JavaScript vraagt de scanpagina de toestemming nog een keer.
  *
  * inHero: compacte variant direct onder de intro in de hero (geen eigen sectie).
  */
@@ -15,7 +26,7 @@ export default function SecurityScanBlock({ inHero = false }) {
       <p className={`text-gray-600 leading-relaxed mb-6 ${inHero ? 'text-base lg:text-lg' : 'text-lg'}`}>
         Vul je domeinnaam in. Je ziet direct je cijfer van A+ tot F en per onderdeel hoeveel aandachtspunten er zijn. De scan kijkt alleen naar wat elke bezoeker van buiten ook ziet.
       </p>
-      <form action={SCAN_PAGE_PATH} method="get" className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+      <form action={SCAN_PAGE_PATH} method="get" onSubmit={rememberConsent} className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
         <label htmlFor="scan-domein" className="sr-only">Domeinnaam</label>
         <input
           id="scan-domein"
@@ -37,6 +48,9 @@ export default function SecurityScanBlock({ inHero = false }) {
           Scan mijn website
         </button>
       </form>
+      <p className="max-w-2xl mx-auto mt-3 text-sm text-gray-500 leading-relaxed">
+        Met een klik op Scan mijn website bevestig je: &ldquo;{SCAN_CONSENT_TEXT}&rdquo;
+      </p>
     </>
   );
 

@@ -16,3 +16,9 @@ export const SCAN_PAGE_PATH = '/skills/website-beveiliging/scan';
 // (src/lib/public-api/config.ts): die tekst wordt bij elke scan vastgelegd.
 export const SCAN_CONSENT_TEXT =
   'Ik ben eigenaar of beheerder van deze website, of heb toestemming van de eigenaar, voor een passieve beveiligingsscan: OnlineLabs bekijkt alleen wat elke bezoeker van buitenaf ook ziet.';
+
+// Toestemming uit het formulier in de hero: de bezoeker klikte op "Scan mijn website" onder de
+// toestemmingstekst. De scanpagina start dan zelf, alleen voor datzelfde domein en binnen 5 minuten
+// (sessionStorage, dus nooit via een gedeelde link).
+export const SCAN_CONSENT_STORAGE_KEY = 'ol-scan-consent';
+export const SCAN_CONSENT_MAX_AGE_MS = 5 * 60 * 1000;
