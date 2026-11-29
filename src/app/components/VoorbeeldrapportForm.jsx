@@ -78,7 +78,7 @@ export default function VoorbeeldrapportForm() {
           disabled={status === 'sending'}
           className="h-12 px-6 rounded-xl bg-[#376eb5] text-white font-semibold text-base hover:bg-[#2d5a94] transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-wait"
         >
-          {status === 'sending' ? 'Bezig met versturen' : 'Aanvragen'}
+          {status === 'sending' ? 'Bezig met versturen' : 'Rapport aanvragen'}
         </button>
       </div>
       {/* Honeypot: onzichtbaar en niet tabbaar, alleen bots vullen dit in */}

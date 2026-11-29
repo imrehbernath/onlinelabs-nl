@@ -51,8 +51,8 @@ const websiteBeveiliging = {
         "layout": "image-left",
         "variant": "document",
         "subheading": null,
-        "title": "Van een F naar een A.",
-        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op, van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Vanaf € 350 excl. btw voor een MKB-website tot 40 pagina's.</span></li></ul>",
+        "title": "Website beveiligen: van een F naar een A.",
+        "content": "<p>OnlineLabs uit Amsterdam beveiligt websites van MKB-bedrijven en brengt ze in gemiddeld 3 uur naar een A-score, vanaf € 350 excl. btw.</p>\n<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op, van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Vanaf € 350 excl. btw voor een MKB-website tot 40 pagina's.</span></li></ul>\n<p>Daarna houden we je site op A met een vaste controle per maand. Vraag ernaar bij je aanvraag.</p>",
         "button": {
           "text": "Rapport aanvragen",
           "url": "#rapport"
@@ -70,7 +70,6 @@ const websiteBeveiliging = {
         },
         "videoWebm": null,
         "videoMp4": null,
-        "imageCaption": "Dit is pagina 1 van 7: de samenvatting. Op de pagina's daarna werken we elk punt tot in detail uit.",
         "imageCaptionLink": null,
         "background": "white"
       },
@@ -87,6 +86,20 @@ const websiteBeveiliging = {
         "imageCaption": null,
         "imageCaptionLink": null,
         "background": "gray"
+      },
+      {
+        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
+        "layout": "text-only",
+        "subheading": null,
+        "title": "Website gehackt? Wij helpen direct.",
+        "content": "<p>Zie je vreemde pagina's in Google, wordt je site doorgestuurd of krijg je een waarschuwing van je hosting? Dan is je site waarschijnlijk gehackt. Wij zoeken uit hoe de hacker binnenkwam, verwijderen de malware en sluiten het lek, zodat het niet opnieuw gebeurt. Bel ons op <a href=\"tel:+31208202022\">020 820 20 22</a>.</p>",
+        "mediaType": "image",
+        "image": null,
+        "videoWebm": null,
+        "videoMp4": null,
+        "imageCaption": null,
+        "imageCaptionLink": null,
+        "background": "beige"
       },
       {
         "__typename": "ServiceDetailsPageSectionsProcessSectionLayout",
@@ -112,80 +125,17 @@ const websiteBeveiliging = {
         },
         "videoWebm": null,
         "videoMp4": null,
-        "imageCaption": "Dit is pagina 1 van 7: de samenvatting. Op de pagina's daarna werken we elk punt tot in detail uit.",
         "imageCaptionLink": null,
         "background": "gray",
         "form": "voorbeeldrapport",
-        "anchorId": "rapport"
+        "anchorId": "rapport",
+        "imageCaptionKey": "rapport-pagina-1"
       },
       {
         "__typename": "ServiceDetailsPageSectionsServicesListLayout",
         "servicesListBackground": "beige",
-        "title": "Wat we controleren en oplossen.",
-        "subtitle": "Voor wie het precies wil weten. Dit zijn de zes onderdelen van de volledige scan.",
-        "services": [
-          {
-            "id": 1,
-            "title": "Scan en nulmeting.",
-            "description": "We beginnen met een beveiligingsscan. Je krijgt een cijfer van A+ tot F, een lijst met wat eerst moet en een rapport in gewone taal.",
-            "details": [
-              "Een cijfer en een score per onderdeel.",
-              "Een lijst in volgorde van urgentie.",
-              "Per punt wat het is, wat er kan gebeuren en wat we eraan doen."
-            ]
-          },
-          {
-            "id": 2,
-            "title": "Toegang en software.",
-            "description": "De meeste hacks beginnen bij een oude plugin of een zwakke inlog. Bij WordPress beveiliging kijken we daarom eerst wie er mag inloggen en of de kern, thema's en plugins up-to-date zijn.",
-            "details": [
-              "Inlogpagina, gebruikersnamen, formulieren en beheerders.",
-              "WordPress of andere software, plug-ins, thema's en bibliotheken."
-            ]
-          },
-          {
-            "id": 3,
-            "title": "Malware en hacksporen.",
-            "description": "We zoeken naar wat er niet hoort te staan: spampagina's, verborgen doorverwijzingen en onbekende beheerders.",
-            "details": [
-              "Malware en spam.",
-              "Gewijzigde bestanden.",
-              "Zwarte lijsten voor malware en phishing."
-            ]
-          },
-          {
-            "id": 4,
-            "title": "Verbinding en firewall.",
-            "description": "Je site moet veilig praten met bezoekers. We controleren HTTPS, security headers en firewall-instellingen.",
-            "details": [
-              "HTTPS en certificaat.",
-              "Verouderde versleuteling (TLS 1.0 en 1.1).",
-              "Firewall, cookies en subdomeinen."
-            ]
-          },
-          {
-            "id": 5,
-            "title": "Bestanden, domein en e-mail.",
-            "description": "Een vergeten back-upbestand of een open configuratiebestand is een open deur. Ook je domein en e-mail horen erbij.",
-            "details": [
-              "Gevoelige bestanden, geheime sleutels en instellingen.",
-              "Bescherming tegen nagemaakte mail (SPF, DKIM en DMARC).",
-              "DNSSEC en registratie."
-            ]
-          },
-          {
-            "id": 6,
-            "title": "Back-up en herstel.",
-            "description": "Gaat er toch iets mis, dan wil je snel terug naar een schone versie. We controleren of er back-ups zijn en of ze bruikbaar zijn.",
-            "details": [
-              "Externe back-up buiten de hosting.",
-              "Een getest herstelplan."
-            ]
-          }
-        ],
-        "footerHtml": "Liever zelf aan de slag met WordPress? Lees <a href=\"/blog/wordpress-website-beveiligen\">WordPress beveiligen: 10 tips tegen hackers</a>.",
-        "detailsHeading": "Wat we controleren",
-        "stableHeight": true
+        "clientTabs": "website-beveiliging",
+        "anchorId": "wat-we-doen"
       },
       {
         "__typename": "ServiceDetailsPageSectionsFaqLayout",
@@ -206,7 +156,7 @@ const websiteBeveiliging = {
           },
           {
             "question": "Wat doet een beveiligingsscan van een website precies?",
-            "answer": "<p>We kijken naar zeven onderdelen: toegang en inloggen, software en updates, malware en hacksporen, verbinding en firewall, bestanden en gegevens, domein en e-mail, en back-up en herstel. Een passieve scan kijkt alleen van buiten. Voor een volledige scan of een scan van binnen vragen we toestemming van de eigenaar.</p>"
+            "answer": "<p>We kijken naar zes onderdelen: de nulmeting met je cijfer, toegang en software, malware en hacksporen, verbinding en firewall, bestanden, domein en e-mail, en back-up en herstel. Een passieve scan kijkt alleen van buiten. Voor een volledige scan of een scan van binnen vragen we toestemming van de eigenaar.</p>"
           },
           {
             "question": "Hoe herken ik dat mijn website gehackt is?",
@@ -243,8 +193,8 @@ const websiteBeveiliging = {
         "__typename": "ServiceDetailsPageSectionsCtaLayout",
         "title": "Kop koffie aan de Herengracht?",
         "description": "Wil je weten waar je website staat? Vraag het volledige rapport aan of bel ons, dan kijken we samen wat er nodig is.",
-        "buttonText": "Vraag een beveiligingsscan aan",
-        "buttonUrl": "/contact",
+        "buttonText": "Rapport aanvragen",
+        "buttonUrl": "#rapport",
         "variant": "primary"
       }
     ],

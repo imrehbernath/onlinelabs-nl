@@ -18,6 +18,8 @@ import he from 'he';
 import websiteBeveiliging from '@/app/data/websiteBeveiliging';
 import SecurityScanBlock from '@/app/components/SecurityScanBlock';
 import VoorbeeldrapportForm from '@/app/components/VoorbeeldrapportForm';
+import WebsiteBeveiligingTabs from '@/app/components/WebsiteBeveiligingTabs';
+import RapportBijschrift from '@/app/components/RapportBijschrift';
 import { SCAN_ENABLED } from '@/app/lib/securityScan';
 
 // Skills-pagina's waarvan de inhoud vast in de code staat. Voor deze slugs
@@ -616,7 +618,7 @@ export default async function ServiceDetailPage({ params }) {
                 } : section.video}
                 serviceColor="green"
                 background={getBackgroundValue(section, 'background', 'white')}
-                imageCaption={section.imageCaption}
+                imageCaption={section.imageCaptionKey === 'rapport-pagina-1' ? <RapportBijschrift /> : section.imageCaption}
                 imageCaptionLink={section.imageCaptionLink}
                 showScrollArrow={!pageOptions.hideScrollArrows}
               >
@@ -656,6 +658,16 @@ export default async function ServiceDetailPage({ params }) {
 
           // Services List Section
           if (sectionType === 'ServiceDetailsPageSectionsServicesListLayout' || sectionType === 'services_list') {
+            // Tabs met teksten uit een clientmodule (één keer in de HTML)
+            if (section.clientTabs === 'website-beveiliging') {
+              return (
+                <WebsiteBeveiligingTabs
+                  key={index}
+                  id={section.anchorId}
+                  background={getBackgroundValue(section, 'servicesListBackground', 'beige')}
+                />
+              );
+            }
             return (
               <ServicesListSection
                 key={index}

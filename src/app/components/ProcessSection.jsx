@@ -21,7 +21,9 @@ const serviceContent = {
         title: 'Bewijzen.',
         description: 'Een nieuwe scan laat zien dat je site op een A staat. Dat rapport krijg je ook.'
       }
-    ]
+    ],
+    // Regel onder de kolommen
+    footnote: 'Je werkt direct met <a href="/auteur/imre-bernath">Imre Bernáth</a>. Hij bouwde zijn eerste website in 2001 en richtte OnlineLabs op in 2008.'
   },
 
   // GEO Optimalisatie specific content
@@ -217,6 +219,7 @@ export default function ProcessSection({
   let displayTitle = title;
   let displaySubtitle = subtitle;
   let displaySteps = steps.length > 0 ? steps : defaultSteps;
+  let displayFootnote = null;
 
   // If no props provided but serviceSlug exists, use service-specific content
   if (!title && !subtitle && steps.length === 0 && serviceSlug && serviceContent[serviceSlug]) {
@@ -224,6 +227,7 @@ export default function ProcessSection({
     displayTitle = content.title;
     displaySubtitle = content.subtitle;
     displaySteps = content.steps;
+    displayFootnote = content.footnote || null;
   }
 
   // Fallback title if still empty
@@ -297,6 +301,13 @@ export default function ProcessSection({
             </div>
           ))}
         </div>
+
+        {displayFootnote && (
+          <p
+            className="mt-12 lg:mt-16 text-center text-lg text-gray-600 leading-relaxed [&_a]:text-[#376eb5] [&_a]:font-semibold hover:[&_a]:underline"
+            dangerouslySetInnerHTML={{ __html: displayFootnote }}
+          />
+        )}
       </div>
     </section>
   );
