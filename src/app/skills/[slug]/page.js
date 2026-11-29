@@ -53,6 +53,14 @@ const PAGE_OPTIONS = {
   },
 };
 
+// Hardcoded aanvullingen op FAQ-antwoorden uit WordPress: per slug en vraag een stuk HTML achteraan.
+// Geldt voor de zichtbare FAQ en de FAQ-structured data. Verandert de vraag in WordPress, dan valt het weg.
+const FAQ_APPENDS = {
+  'website-snelheid-optimalisatie': {
+    'Hoe houd ik mijn website snel na optimalisatie?': '<p>Verouderde plugins zijn ook een beveiligingsrisico. Met een <a href="/skills/website-beveiliging">beveiligingsscan</a> zie je of je site dicht zit.</p>',
+  },
+};
+
 // HTML uit een ACF-veld naar platte tekst voor JSON-LD
 function toPlainText(html) {
   if (!html) return '';
@@ -406,6 +414,13 @@ export default async function ServiceDetailPage({ params }) {
       serviceColor: 'green'
     };
     pageSections = service.serviceDetails.pageSections || [];
+    if (FAQ_APPENDS[slug]) {
+      const extra = FAQ_APPENDS[slug];
+      pageSections = pageSections.map((s) => (s.faqItems ? {
+        ...s,
+        faqItems: s.faqItems.map((f) => (extra[f.question?.trim()] ? { ...f, answer: `${(f.answer || '').trim()}\n${extra[f.question.trim()]}` } : f)),
+      } : s));
+    }
   } else {
     // Dummy data
     heroData = service.heroSection;

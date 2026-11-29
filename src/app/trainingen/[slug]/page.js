@@ -9,6 +9,14 @@ import CTASection from '@/app/components/CTASection';
 import { notFound } from 'next/navigation';
 import { getTrainingBySlug, getAllTrainings } from '@/app/lib/wordpress';
 
+// Hardcoded aanvullingen op modules uit WordPress: per training en moduletitel een extra alinea.
+// Verandert de titel in WordPress, dan valt de aanvulling stil weg.
+const MODULE_EXTRAS = {
+  'wordpress-ai-training': {
+    'Onderhoud en wanneer hulp vragen': 'Voor een complete scan en het oplossen van lekken, bekijk <a href="/skills/website-beveiliging">website beveiliging</a>.',
+  },
+};
+
 const SITE_URL = 'https://www.onlinelabs.nl';
 
 // Helper: Replace WordPress URLs with production URLs
@@ -247,7 +255,9 @@ export default async function TrainingDetailPage({ params }) {
         <TrainingCurriculumSection
           title={curriculumSection.title}
           subtitle={curriculumSection.subtitle}
-          modules={curriculumSection.modules || []}
+          modules={(curriculumSection.modules || []).map((m) => (
+            MODULE_EXTRAS[slug]?.[m.title?.trim()] ? { ...m, extraHtml: MODULE_EXTRAS[slug][m.title.trim()] } : m
+          ))}
         />
       )}
 

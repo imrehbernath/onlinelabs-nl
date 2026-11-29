@@ -90,7 +90,8 @@ const serviceContent = {
       {
         number: '03',
         title: 'Lancering & groei',
-        description: 'Na een grondige test gaat je site live. We blijven optimaliseren voor blijvende resultaten in Google én AI.'
+        description: 'Na een grondige test gaat je site live. We blijven optimaliseren voor blijvende resultaten in Google én AI.',
+        extraHtml: 'Na livegang kunnen we je site ook naar een A-score brengen. Bekijk <a href="/skills/website-beveiliging">website beveiliging</a>.'
       }
     ]
   },
@@ -292,6 +293,12 @@ export default function ProcessSection({
                 <p className="text-lg text-gray-600 leading-relaxed">
                   {step.description}
                 </p>
+                {step.extraHtml && (
+                  <p
+                    className="mt-3 text-lg text-gray-600 leading-relaxed [&_a]:text-[#376eb5] [&_a]:font-semibold hover:[&_a]:underline"
+                    dangerouslySetInnerHTML={{ __html: step.extraHtml }}
+                  />
+                )}
               </div>
 
               {/* Connector line (hidden on last item and on mobile) */}

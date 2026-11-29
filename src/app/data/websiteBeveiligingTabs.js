@@ -65,7 +65,7 @@ const websiteBeveiligingTabs = {
       ]
     }
   ],
-  "footerHtml": "Liever zelf aan de slag met WordPress? Lees <a href=\"/blog/wordpress-website-beveiligen\">WordPress beveiligen: 10 tips tegen hackers</a>."
+  "footerHtml": "<p>Liever zelf aan de slag met WordPress? Lees <a href=\"/blog/wordpress-website-beveiligen\">WordPress beveiligen: 10 tips tegen hackers</a>.</p><p>Liever een nieuwe, technisch schone site? Bekijk <a href=\"/skills/website-laten-maken\">Website laten maken</a>.</p>"
 };
 
 export default websiteBeveiligingTabs;

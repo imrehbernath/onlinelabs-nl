@@ -34,6 +34,7 @@ Kerngegevens:
 - [Online adverteren](${SITE_URL}/skills/online-adverteren): zichtbaar via Google Ads en social advertising
 - [Webdesign & UX](${SITE_URL}/skills/website-laten-maken): websites die scoren in Google én AI en bezoekers overtuigen
 - [Website snelheid](${SITE_URL}/skills/website-snelheid-optimalisatie): snelle websites die voldoen aan de Core Web Vitals
+- [Website beveiliging](${SITE_URL}/skills/website-beveiliging): website beveiligen tegen hackers, naar een A-score, vanaf € 350 excl. btw
 - [Conversie-optimalisatie](${SITE_URL}/skills/conversie-optimalisatie-specialist): meer resultaat uit elke bezoeker
 
 ## Belangrijkste pagina's

@@ -92,7 +92,7 @@ const websiteBeveiliging = {
         "layout": "text-only",
         "subheading": null,
         "title": "Website gehackt? Wij helpen direct.",
-        "content": "<p>Zie je vreemde pagina's in Google, wordt je site doorgestuurd of krijg je een waarschuwing van je hosting? Dan is je site waarschijnlijk gehackt. Wij zoeken uit hoe de hacker binnenkwam, verwijderen de malware en sluiten het lek, zodat het niet opnieuw gebeurt. Bel ons op <a href=\"tel:+31208202022\">020 820 20 22</a>.</p>",
+        "content": "<p>Zie je vreemde pagina's in Google, wordt je site doorgestuurd of krijg je een waarschuwing van je hosting? Dan is je site waarschijnlijk gehackt. Wij zoeken uit hoe de hacker binnenkwam, verwijderen de malware en sluiten het lek, zodat het niet opnieuw gebeurt. Bel ons op <a href=\"tel:+31208202022\">020 820 20 22</a>.</p>\n<p>Is je site vooral traag en verder in orde, kijk dan bij <a href=\"/skills/website-snelheid-optimalisatie\">website snelheid</a>.</p>",
         "mediaType": "image",
         "image": null,
         "videoWebm": null,

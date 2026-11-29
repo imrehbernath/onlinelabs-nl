@@ -51,7 +51,17 @@ export default function Header({ services = [] }) {
     { title: 'Conversie optimalisatie', subtitle: 'CRO specialisten', description: 'Meer resultaat uit elke bezoeker.', uri: '/skills/conversie-optimalisatie-specialist' },
   ];
 
-  const displayServices = services.length > 0
+  // Website beveiliging en conversie-optimalisatie staan hardcoded op een vaste plek, wat er in WordPress
+  // ook aan 'Show in menu' staat:
+  // - mega menu (desktop): website beveiliging op plek 6, waar conversie-optimalisatie stond (zes items)
+  // - mobiel menu: dezelfde zes, met conversie-optimalisatie erachter
+  const beveiliging = { title: 'Website beveiliging', subtitle: 'Scannen, beveiligen en bewaken', description: 'We scannen je site, lossen de lekken op en brengen hem naar een A-score.', uri: '/skills/website-beveiliging' };
+  const conversie = defaultServices[5];
+  const path = (service) => service.uri.replace(/\/$/, '');
+  const isConversie = (service) => path(service) === '/skills/conversie-optimalisatie-specialist';
+  const isBeveiliging = (service) => path(service) === '/skills/website-beveiliging';
+
+  const baseServices = services.length > 0
     ? services
         .filter(service => service.serviceDetails?.showInMenu === true)
         .map(service => ({
@@ -61,6 +71,9 @@ export default function Header({ services = [] }) {
           uri: service.uri,
         }))
     : defaultServices;
+  const coreServices = baseServices.filter((service) => !isConversie(service) && !isBeveiliging(service));
+  const displayServices = [...coreServices, beveiliging];
+  const mobileServices = [...coreServices, beveiliging, baseServices.find(isConversie) || conversie];
 
   return (
     <>
@@ -225,7 +238,7 @@ export default function Header({ services = [] }) {
         </button>
         {isMobileServicesOpen && (
           <div className="pl-3 py-2 flex flex-col gap-2 border-l border-[rgba(244,241,234,0.13)] ml-1 mb-2">
-            {displayServices.map((service) => (
+            {mobileServices.map((service) => (
               <Link
                 key={service.uri}
                 href={service.uri}

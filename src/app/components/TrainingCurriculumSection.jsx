@@ -49,6 +49,12 @@ export default function TrainingCurriculumSection({
                 )}
                 
                 {/* Topics */}
+                {module.extraHtml && (
+                  <p
+                    className="text-gray-600 mb-4 [&_a]:text-[#376eb5] [&_a]:font-semibold hover:[&_a]:underline"
+                    dangerouslySetInnerHTML={{ __html: module.extraHtml }}
+                  />
+                )}
                 {module.topics && (
                   <div className="flex flex-wrap gap-2">
                     {module.topics.split(',').map((topic, topicIndex) => (

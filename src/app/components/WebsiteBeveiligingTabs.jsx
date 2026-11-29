@@ -20,8 +20,8 @@ export default function WebsiteBeveiligingTabs({ id, background = 'beige' }) {
       checkIcons={false}
       singleSource
       footer={tabs.footerHtml ? (
-        <p
-          className="text-lg text-gray-600 leading-relaxed [&_a]:text-[#376eb5] [&_a]:font-medium hover:[&_a]:underline"
+        <div
+          className="space-y-2 text-lg text-gray-600 leading-relaxed [&_a]:text-[#376eb5] [&_a]:font-medium hover:[&_a]:underline"
           dangerouslySetInnerHTML={{ __html: tabs.footerHtml }}
         />
       ) : null}

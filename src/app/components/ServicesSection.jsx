@@ -16,7 +16,7 @@ const services = [
   { num: '03', name: 'Webdesign & UX', text: 'Websites die snel, duidelijk en conversiegericht zijn.', href: '/skills/website-laten-maken' },
   { num: '04', name: 'Snelheid & Core Web Vitals', text: 'Snellere websites, betere gebruikerservaring en sterkere prestaties in Google.', href: '/skills/website-snelheid-optimalisatie' },
   { num: '05', name: 'Online adverteren', text: 'Google Ads en Meta Ads die meetbaar bijdragen aan groei.', href: '/skills/online-adverteren' },
-  { num: '06', name: 'Conversie-optimalisatie', text: "Meer aanvragen uit hetzelfde verkeer door betere structuur, CTA's en data.", href: '/skills/conversie-optimalisatie-specialist' },
+  { num: '06', name: 'Website beveiliging', text: 'We scannen je site, lossen de lekken op en brengen hem naar een A-score.', href: '/skills/website-beveiliging' },
 ];
 
 export default function ServicesSection() {
