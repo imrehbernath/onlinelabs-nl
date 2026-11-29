@@ -6,20 +6,20 @@ import { useState } from 'react';
 const serviceContent = {
   // Website beveiliging: tekst letterlijk uit content.md, bewust zonder stapnummers
   'website-beveiliging': {
-    title: "Zo pakken we het aan.",
-    subtitle: "Geen black box. Je weet wat we vinden, wat we voorstellen en wat het oplevert.",
+    title: "Zo werkt het.",
+    subtitle: null, // bewust geen ondertitel (null, niet leeg: dan valt hij niet terug op de standaardtekst)
     steps: [
       {
         title: 'Scannen.',
-        description: 'We scannen je site van buiten en, met toegang, van binnen. Je krijgt een cijfer en een rapport dat je kunt lezen.'
+        description: 'Je krijgt het volledige rapport met alle problemen en wat ze betekenen voor je site.'
       },
       {
-        title: 'Eerst doen.',
-        description: 'Je krijgt een lijst op volgorde van belang. We mailen een voorstel, jij geeft akkoord en wij lossen het op.'
+        title: 'Oplossen.',
+        description: 'Na jouw akkoord lossen we alles op. Tracking, cookiemelding en plugins blijven werken.'
       },
       {
-        title: 'Blijven controleren.',
-        description: 'We scannen op vaste momenten opnieuw en laten het verschil met de vorige scan zien. Zo blijft het dicht.'
+        title: 'Bewijzen.',
+        description: 'Een nieuwe scan laat zien dat je site op een A staat. Dat rapport krijg je ook.'
       }
     ]
   },
@@ -230,7 +230,7 @@ export default function ProcessSection({
   if (!displayTitle) {
     displayTitle = "Onze aanpak in 3 stappen";
   }
-  if (!displaySubtitle) {
+  if (displaySubtitle === undefined || displaySubtitle === '') {
     displaySubtitle = "Met een slimme strategie, technische optimalisatie en continue bijsturing zorgen we dat jouw website scoort in Google én zichtbaar is in AI-antwoorden.";
   }
 

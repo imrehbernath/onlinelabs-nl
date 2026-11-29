@@ -9,12 +9,12 @@ const websiteBeveiliging = {
   "slug": "website-beveiliging",
   "uri": "/skills/website-beveiliging/",
   "seo": {
-    "title": "Website beveiliging | Hacks voorkomen | OnlineLabs",
-    "description": "Website beveiliging door OnlineLabs in Amsterdam, sinds 2008. We scannen je site, vinden de zwakke plekken en lossen ze op. Direct met Imre Bernáth.",
+    "title": "Website beveiliging | Naar een A-score | OnlineLabs",
+    "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. € 350 excl. btw.",
     "canonicalUrl": "https://www.onlinelabs.nl/skills/website-beveiliging",
     "openGraph": {
-      "title": "Website beveiliging | Hacks voorkomen | OnlineLabs",
-      "description": "Website beveiliging door OnlineLabs in Amsterdam, sinds 2008. We scannen je site, vinden de zwakke plekken en lossen ze op. Direct met Imre Bernáth.",
+      "title": "Website beveiliging | Naar een A-score | OnlineLabs",
+      "description": "Wij brengen je website naar een A-score en lossen alle beveiligingsproblemen op. Tracking, GA4 en cookiemelding blijven werken. € 350 excl. btw.",
       "image": {
         "url": "https://cdn.onlinelabs.nl/wp-content/uploads/2025/12/SEO-specialist-aan-het-werk.webp"
       }
@@ -31,12 +31,13 @@ const websiteBeveiliging = {
     "heroSection": {
       "title": "Website beveiliging.",
       "subtitle": "Website beveiliging Amsterdam, sinds 2008",
-      "description": "Bijna dagelijks worden websites gehackt, ook die van kleine bedrijven. Met website beveiliging van OnlineLabs scannen we je site, vinden we de zwakke plekken en lossen we ze op, voordat iemand anders ze vindt.",
+      "description": "Wij brengen je website naar een A-score. Alle beveiligingsproblemen uit onze uitgebreide scan lossen we op. Je tracking, GA4, Google Tag Manager en cookiemelding blijven gewoon werken.",
       "image": null,
-      "ctaText": "Vraag een beveiligingsscan aan",
-      "ctaurl": "/contact",
-      "secondaryCtaText": "Bekijk wat we doen",
-      "secondaryctaurl": "#wat-we-doen"
+      "ctaText": "Vraag het volledige rapport aan",
+      "ctaurl": "#rapport",
+      "secondaryCtaText": "Doe eerst de snelle scan",
+      "secondaryctaurl": "#scan",
+      "note": "Gemiddeld zijn we 3 uur bezig. Dat kost € 350 excl. btw."
     },
     "pageSections": [
       {
@@ -48,10 +49,38 @@ const websiteBeveiliging = {
       },
       {
         "__typename": "ServiceDetailsPageSectionsTextImageLayout",
+        "layout": "image-left",
+        "variant": "document",
+        "subheading": null,
+        "title": "Van een F naar een A.",
+        "content": "<p>De meeste websites scoren slecht op beveiliging zonder dat de eigenaar het weet. Wij lossen het op en laten met een nieuwe scan zien dat je site een A heeft.</p>\n<ul class=\"not-prose space-y-3 my-6\"><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een volledige scan met alle beveiligingsproblemen op een rij.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Wij lossen ze op: van beveiligingsheaders en versleuteling tot verouderde software.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">Een nieuwe scan als bewijs dat je site op A staat.</span></li><li class=\"flex items-start gap-3\"><span aria-hidden=\"true\" class=\"w-2 h-2 rounded-full bg-[#376eb5] flex-shrink-0 mt-3\"></span><span class=\"text-lg text-gray-700 leading-relaxed\">€ 350 excl. btw, gemiddeld 3 uur werk.</span></li></ul>",
+        "button": {
+          "text": "Vraag het volledige rapport aan",
+          "url": "#rapport"
+        },
+        "mediaType": "image",
+        "image": {
+          "node": {
+            "sourceUrl": "/images/voorbeeld-beveiligingsrapport.webp",
+            "altText": "Voorbeeld van een beveiligingsrapport van OnlineLabs voor voorbeeld.nl",
+            "mediaDetails": {
+              "width": 1600,
+              "height": 2263
+            }
+          }
+        },
+        "videoWebm": null,
+        "videoMp4": null,
+        "imageCaption": null,
+        "imageCaptionLink": null,
+        "background": "white"
+      },
+      {
+        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
         "layout": "text-only",
         "subheading": null,
-        "title": "Niet beloofd, gemeten.",
-        "content": "<div class=\"not-prose grid grid-cols-3 gap-4 lg:gap-8 mb-8\"><div class=\"border-t-2 border-gray-900 pt-4\"><p class=\"!mb-2 font-serif text-4xl lg:text-5xl font-bold !text-[#376eb5] leading-none\">7</p><p class=\"!mb-0 !text-base !text-gray-600 leading-snug\">categorieën in elk rapport</p></div><div class=\"border-t-2 border-gray-900 pt-4\"><p class=\"!mb-2 font-serif text-4xl lg:text-5xl font-bold !text-[#376eb5] leading-none\">4</p><p class=\"!mb-0 !text-base !text-gray-600 leading-snug\">soorten scans</p></div><div class=\"border-t-2 border-gray-900 pt-4\"><p class=\"!mb-2 font-serif text-4xl lg:text-5xl font-bold !text-[#376eb5] leading-none\">150+</p><p class=\"!mb-0 !text-base !text-gray-600 leading-snug\">websites in beheer</p></div></div>\n<p>Wat we doen laten we zien in cijfers. Elke scan eindigt in een cijfer van A+ tot F. Een tweede scan toont wat er is verbeterd sinds de vorige, zodat je het verschil ziet.</p>\n<p>Ook een nieuwe site die technisch op 100 scoort? Bekijk <a href=\"/skills/website-laten-maken\">Website laten maken</a>.</p>",
+        "title": "Alles blijft werken.",
+        "content": "<p>Het lastigste aan beveiliging zijn de externe scripts en plugins. Strenge beveiligingsregels kunnen tracking, GA4, Google Tag Manager en je cookiemelding blokkeren. Wij stellen alles zo in dat het blijft werken en testen het na afloop. Je site werkt precies zoals eerst, alleen met veel minder kans op een lek of hack.</p>",
         "mediaType": "image",
         "image": null,
         "videoWebm": null,
@@ -65,10 +94,36 @@ const websiteBeveiliging = {
         "processBackground": "white"
       },
       {
+        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
+        "layout": "image-right",
+        "variant": "document",
+        "subheading": null,
+        "title": "Vraag het volledige rapport aan.",
+        "content": "<p>In het rapport staan alle problemen die de snelle scan niet laat zien, in gewone taal. Per punt lees je wat het is, wat er kan gebeuren en wat we eraan doen.</p>",
+        "mediaType": "image",
+        "image": {
+          "node": {
+            "sourceUrl": "/images/voorbeeld-beveiligingsrapport.webp",
+            "altText": "Voorbeeld van een beveiligingsrapport van OnlineLabs voor voorbeeld.nl",
+            "mediaDetails": {
+              "width": 1600,
+              "height": 2263
+            }
+          }
+        },
+        "videoWebm": null,
+        "videoMp4": null,
+        "imageCaption": null,
+        "imageCaptionLink": null,
+        "background": "gray",
+        "form": "voorbeeldrapport",
+        "anchorId": "rapport"
+      },
+      {
         "__typename": "ServiceDetailsPageSectionsServicesListLayout",
         "servicesListBackground": "beige",
-        "title": "Wat we doen om je website te beveiligen.",
-        "subtitle": "Zes onderdelen die samen je website dichttimmeren tegen hackers. We kijken naar wat bezoekers zien en naar wat er binnenin gebeurt.",
+        "title": "Wat we controleren en oplossen.",
+        "subtitle": "Voor wie het precies wil weten. Dit zijn de zes onderdelen van de volledige scan.",
         "services": [
           {
             "id": 1,
@@ -134,31 +189,6 @@ const websiteBeveiliging = {
         "stableHeight": true
       },
       {
-        "__typename": "ServiceDetailsPageSectionsTextImageLayout",
-        "layout": "image-right",
-        "variant": "document",
-        "subheading": null,
-        "title": "Zo ziet je rapport eruit.",
-        "content": "<p>Na de scan krijg je een rapport in gewone taal. Bovenaan staan het cijfer en de score per onderdeel, daarna wat we eerst oppakken en per punt wat het is en wat we eraan doen.</p>",
-        "mediaType": "image",
-        "image": {
-          "node": {
-            "sourceUrl": "/images/voorbeeld-beveiligingsrapport.webp",
-            "altText": "Voorbeeld van een beveiligingsrapport van OnlineLabs voor voorbeeld.nl",
-            "mediaDetails": {
-              "width": 1600,
-              "height": 2263
-            }
-          }
-        },
-        "videoWebm": null,
-        "videoMp4": null,
-        "imageCaption": null,
-        "imageCaptionLink": null,
-        "background": "white",
-        "form": "voorbeeldrapport"
-      },
-      {
         "__typename": "ServiceDetailsPageSectionsFaqLayout",
         "title": "Veelgestelde vragen over website beveiliging.",
         "subtitle": "FAQ",
@@ -166,6 +196,14 @@ const websiteBeveiliging = {
           {
             "question": "Hoe veilig is mijn website nu?",
             "answer": "<p>Dat weet je pas na een scan. Een passieve scan laat zien wat elke bezoeker van buiten kan zien: je verbinding, je headers en bekende openingen. Je krijgt een cijfer van A+ tot F en een lijst met wat eerst moet.</p>"
+          },
+          {
+            "question": "Blijven mijn tracking en cookiemelding werken?",
+            "answer": "<p>Ja. We stellen de beveiliging zo in dat GA4, Google Tag Manager, je cookiemelding en andere externe scripts blijven werken, en we testen dat na afloop.</p>"
+          },
+          {
+            "question": "Wat is het verschil tussen de snelle scan en het volledige rapport?",
+            "answer": "<p>De snelle scan kijkt op hoofdlijnen en geeft een cijfer. Het volledige rapport laat alle problemen zien, met per punt uitleg en wat we eraan doen.</p>"
           },
           {
             "question": "Wat doet een beveiligingsscan van een website precies?",
@@ -192,12 +230,8 @@ const websiteBeveiliging = {
             "answer": "<p>Onderhoud houdt je website bijgewerkt en werkend. Beveiliging kijkt of er openingen zijn en of er iets is veranderd wat er niet hoort. In de praktijk hoort het bij elkaar, want een site met oude plugins is zelden veilig. Wil je zelf aan de slag, lees dan onze <a href=\"/blog/verbeter-je-vindbaarheid-met-goed-website-onderhoud-checklist\">checklist voor website onderhoud</a>.</p>"
           },
           {
-            "question": "Is een beveiligingsscan hetzelfde als een pentest?",
-            "answer": "<p>Nee. Een scan zoekt naar bekende zwakke plekken in software, instellingen en verbinding en is snel klaar. Bij een pentest probeert iemand handmatig in te breken, en dat kost meer tijd en geld.</p>"
-          },
-          {
             "question": "Wat kost website beveiliging?",
-            "answer": "<p>Dat hangt af van het aantal sites, of we ook de server bekijken en of je doorlopende controle wilt. In een kennismaking krijg je vooraf een duidelijke prijs.</p>"
+            "answer": "<p>Een beveiliging naar een A-score kost € 350 excl. btw. Gemiddeld zijn we daar 3 uur mee bezig. Heb je meerdere sites of wil je doorlopende controle, dan maken we vooraf een prijs.</p>"
           },
           {
             "question": "Hoe vaak moet mijn site gescand worden?",
@@ -209,12 +243,17 @@ const websiteBeveiliging = {
       {
         "__typename": "ServiceDetailsPageSectionsCtaLayout",
         "title": "Kop koffie aan de Herengracht?",
-        "description": "Vertel welke website je hebt en waar je je zorgen over maakt. Dan kijken we samen wat er nodig is, zonder verkooppraatje.",
+        "description": "Wil je weten waar je website staat? Vraag het volledige rapport aan of bel ons, dan kijken we samen wat er nodig is.",
         "buttonText": "Vraag een beveiligingsscan aan",
         "buttonUrl": "/contact",
         "variant": "primary"
       }
-    ]
+    ],
+    "offer": {
+      "price": "350",
+      "priceCurrency": "EUR",
+      "description": "excl. btw"
+    }
   }
 };
 

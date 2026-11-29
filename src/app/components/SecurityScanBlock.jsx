@@ -21,10 +21,10 @@ export default function SecurityScanBlock({ inHero = false }) {
   const content = (
     <>
       <h2 className={`font-serif font-bold text-gray-900 leading-tight tracking-tight mb-3 ${inHero ? 'text-2xl lg:text-3xl' : 'text-3xl lg:text-4xl'}`}>
-        Scan je website.
+        Snelle scan.
       </h2>
       <p className={`text-gray-600 leading-relaxed mb-6 ${inHero ? 'text-base lg:text-lg' : 'text-lg'}`}>
-        Vul je domeinnaam in. Je ziet direct je cijfer van A+ tot F en per onderdeel hoeveel aandachtspunten er zijn. De scan kijkt alleen naar wat elke bezoeker van buiten ook ziet.
+        Vul je domeinnaam in en zie direct je cijfer van A+ tot F. De snelle scan kijkt op hoofdlijnen, alleen naar wat elke bezoeker van buiten ziet. Niet alle problemen komen hierin naar boven. Die staan in het volledige rapport.
       </p>
       <form action={SCAN_PAGE_PATH} method="get" onSubmit={rememberConsent} className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
         <label htmlFor="scan-domein" className="sr-only">Domeinnaam</label>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { checkBusinessEmail, BUSINESS_EMAIL_MESSAGE } from '@/app/lib/businessEmail';
 
 /**
- * Voorbeeldrapport aanvragen met een zakelijk e-mailadres. Het rapport wordt persoonlijk verstuurd
+ * Het volledige beveiligingsrapport aanvragen met een zakelijk e-mailadres. Imre neemt persoonlijk contact op
  * (POST /api/voorbeeldrapport); de PDF staat niet op de site.
  */
 export default function VoorbeeldrapportForm() {
@@ -50,7 +50,7 @@ export default function VoorbeeldrapportForm() {
   if (status === 'done') {
     return (
       <p className="text-lg text-gray-900 font-semibold" role="status">
-        Dank je. We sturen je het voorbeeldrapport persoonlijk toe.
+        Dank je. We nemen persoonlijk contact met je op over het rapport.
       </p>
     );
   }
@@ -58,7 +58,7 @@ export default function VoorbeeldrapportForm() {
   return (
     <form onSubmit={submit} noValidate className="space-y-3">
       <label htmlFor="voorbeeldrapport-email" className="block text-base font-semibold text-gray-900">
-        Vraag het voorbeeldrapport aan
+        Zakelijk e-mailadres
       </label>
       <div className="flex flex-col sm:flex-row gap-3">
         <input
@@ -83,7 +83,7 @@ export default function VoorbeeldrapportForm() {
       </div>
       {/* Honeypot: onzichtbaar en niet tabbaar, alleen bots vullen dit in */}
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] w-px h-px opacity-0" />
-      <p id="voorbeeldrapport-hint" className="text-sm text-gray-500">Met je zakelijke e-mailadres. We sturen het rapport persoonlijk.</p>
+      <p id="voorbeeldrapport-hint" className="text-sm text-gray-500">We sturen het rapport persoonlijk.</p>
       <div aria-live="polite">{error && <p className="text-sm text-red-700">{error}</p>}</div>
     </form>
   );

@@ -41,8 +41,9 @@ const PAGE_OPTIONS = {
     plainEyebrow: true,
     hideCtaTrust: true,
     plainLists: true,
-    scanBlock: true,
-    anchors: { 'Wat we doen om je website te beveiligen.': 'wat-we-doen' },
+    scanBlock: true, // scanblok (id="scan") als eigen sectie direct onder de hero
+    hideHeroTrust: true, // geen trustregel en geen scrollpijl in de hero
+    anchors: { 'Wat we controleren en oplossen.': 'wat-we-doen' },
     ogImageAlt: 'Website beveiliging bij OnlineLabs: scannen, beveiligen en bewaken',
     schemaGraph: true,
   },
@@ -391,6 +392,7 @@ export default async function ServiceDetailPage({ params }) {
       ctaUrl: heroSection.ctaurl || '/contact',
       secondaryCtaText: heroSection.secondaryCtaText || '',
       secondaryCtaUrl: heroSection.secondaryctaurl || '',
+      note: heroSection.note || '', // korte regel onder de intro (alleen code-pagina's)
       serviceColor: 'green'
     };
     pageSections = service.serviceDetails.pageSections || [];
@@ -519,7 +521,15 @@ export default async function ServiceDetailPage({ params }) {
         "description": toPlainText(service.serviceDetails?.description) || toPlainText(heroData.description),
         "url": pageUrl,
         "areaServed": { "@type": "Country", "name": "Nederland" },
-        "provider": { "@id": `${SITE_URL}/#organization` }
+        "provider": { "@id": `${SITE_URL}/#organization` },
+        ...(service.serviceDetails?.offer ? {
+          "offers": {
+            "@type": "Offer",
+            "price": service.serviceDetails.offer.price,
+            "priceCurrency": service.serviceDetails.offer.priceCurrency,
+            "description": service.serviceDetails.offer.description
+          }
+        } : {})
       },
       ...(faqSection?.faqItems?.length > 0 ? [{
         "@type": "FAQPage",
@@ -547,11 +557,16 @@ export default async function ServiceDetailPage({ params }) {
         secondaryCtaUrl={heroData.secondaryCtaUrl}
         serviceColor={heroData.serviceColor || "green"}
         plainEyebrow={!!pageOptions.plainEyebrow}
-        minimal={!!(pageOptions.scanBlock && SCAN_ENABLED)}
+        showTrust={!pageOptions.hideHeroTrust}
+        showScrollHint={!pageOptions.hideHeroTrust}
       >
-        {/* Publieke beveiligingsscan in de hero, in plaats van knoppen, trustregel en scrollpijl */}
-        {pageOptions.scanBlock && SCAN_ENABLED && <SecurityScanBlock inHero />}
+        {heroData.note && (
+          <p className="text-base lg:text-lg font-semibold text-gray-900 -mt-4 mb-10">{heroData.note}</p>
+        )}
       </ServiceHero>
+
+      {/* Publieke beveiligingsscan direct onder de hero (alleen als de scan aan staat) */}
+      {pageOptions.scanBlock && SCAN_ENABLED && <SecurityScanBlock />}
 
       {/* Flexible Content - Page Sections */}
       {pageSections && pageSections.length > 0 ? (
@@ -566,7 +581,7 @@ export default async function ServiceDetailPage({ params }) {
             return (
               <TextImageSection
                 key={index}
-                id={pageOptions.anchors?.[section.title]}
+                id={section.anchorId || pageOptions.anchors?.[section.title]}
                 layout={section.layout || 'image-left'}
                 subheading={section.subheading}
                 variant={section.variant || section.mediaVariant || 'photo'}
@@ -587,6 +602,14 @@ export default async function ServiceDetailPage({ params }) {
                 imageCaption={section.imageCaption}
                 imageCaptionLink={section.imageCaptionLink}
               >
+                {section.button && (
+                  <a
+                    href={section.button.url}
+                    className="inline-flex items-center justify-center px-8 py-4 bg-[#376eb5] text-white font-semibold text-lg rounded-xl hover:bg-[#2d5a94] transition-colors"
+                  >
+                    {section.button.text}
+                  </a>
+                )}
                 {section.form === 'voorbeeldrapport' && <VoorbeeldrapportForm />}
               </TextImageSection>
             );

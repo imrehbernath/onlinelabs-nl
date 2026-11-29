@@ -13,6 +13,8 @@ export default function ServiceHero({
   serviceColor = 'green',
   plainEyebrow = false, // true: subtitle als gewone <p>, zonder pill en vinkje
   minimal = false, // true: geen knoppen, geen trustregel en geen scrollpijl onder de intro
+  showTrust = true, // false: geen trustregel onder de knoppen
+  showScrollHint = true, // false: geen scrollpijl
   children = null // optionele inhoud direct onder de intro (bijv. een formulier)
 }) {
   // REMOVED: useState + useEffect voor hydration-based reveal
@@ -385,6 +387,7 @@ export default function ServiceHero({
           </div>
 
           {/* Trust Indicators */}
+          {showTrust && (
           <div className="service-hero-reveal service-hero-reveal-4 text-sm tracking-wider uppercase text-gray-600 mb-8">
             <span>Amsterdam • Sinds 2008 • Google Partner • </span>
             <a 
@@ -396,8 +399,10 @@ export default function ServiceHero({
               5★ Google Reviews
             </a>
           </div>
+          )}
 
           {/* Scroll Indicator */}
+          {showScrollHint && (
           <div className="flex justify-center">
             <div className="scroll-arrow scroll-arrow-bounce">
               <svg className="w-6 h-6 text-[#376eb5]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -405,6 +410,7 @@ export default function ServiceHero({
               </svg>
             </div>
           </div>
+          )}
           </>)}
         </div>
       </section>

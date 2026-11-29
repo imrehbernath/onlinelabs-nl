@@ -92,20 +92,23 @@ export async function POST(request) {
     if (check === 'free') return NextResponse.json({ error: BUSINESS_EMAIL_MESSAGE }, { status: 400 });
 
     const bron = source === 'scan' ? `na de publieke scan${domain ? ` van ${domain}` : ''}` : 'op /skills/website-beveiliging';
+    // Vanaf de dienstpagina is het een aanvraag voor het volledige rapport van hun eigen site
+    const soort = source === 'scan' ? 'voorbeeldrapport beveiliging' : 'volledig beveiligingsrapport';
+    const site = domain || email.split('@')[1];
 
     // Melding voor Imre (Resend gooit niet bij een fout maar geeft { error } terug)
     const melding = await resend.emails.send({
       from: 'OnlineLabs <website@onlinelabs.nl>',
       to: process.env.RESEND_TO_EMAIL || 'hallo@onlinelabs.nl',
       replyTo: email,
-      subject: `Aanvraag voorbeeldrapport beveiliging: ${email}`,
+      subject: `Aanvraag ${soort}: ${email}`,
       html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2937">
-        <h2 style="margin:0 0 12px">Aanvraag voorbeeldrapport beveiliging</h2>
+        <h2 style="margin:0 0 12px">Aanvraag ${soort}</h2>
         <p style="margin:0 0 4px"><strong>E-mail:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>
         ${name ? `<p style="margin:0 0 4px"><strong>Naam:</strong> ${esc(name)}</p>` : ''}
-        ${domain ? `<p style="margin:0 0 4px"><strong>Gescande site:</strong> ${esc(domain)}</p>` : ''}
+        <p style="margin:0 0 4px"><strong>${domain ? 'Gescande site' : 'Site (uit e-mailadres)'}:</strong> ${esc(site)}</p>
         <p style="margin:0 0 16px"><strong>Aangevraagd:</strong> ${esc(bron)}</p>
-        <p style="margin:0;color:#6b7280">Stuur het voorbeeldrapport persoonlijk. De aanvrager heeft een bevestiging gekregen.</p>
+        <p style="margin:0;color:#6b7280">Neem persoonlijk contact op. De aanvrager heeft een bevestiging gekregen.</p>
       </div>`,
     });
     if (melding?.error) throw new Error(`melding niet verstuurd: ${melding.error.message || melding.error.name}`);
@@ -115,10 +118,10 @@ export async function POST(request) {
       from: 'OnlineLabs <website@onlinelabs.nl>',
       to: email,
       replyTo: 'hallo@onlinelabs.nl',
-      subject: 'Je aanvraag voor het voorbeeldrapport',
+      subject: source === 'scan' ? 'Je aanvraag voor het voorbeeldrapport' : 'Je aanvraag voor het beveiligingsrapport',
       html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1f2937">
         <p style="margin:0 0 12px">Hallo${name ? ` ${esc(name)}` : ''},</p>
-        <p style="margin:0 0 12px">Bedankt voor je aanvraag. We sturen je het voorbeeld van ons beveiligingsrapport persoonlijk toe.</p>
+        <p style="margin:0 0 12px">${source === 'scan' ? 'Bedankt voor je aanvraag. We sturen je het voorbeeld van ons beveiligingsrapport persoonlijk toe.' : 'Bedankt voor je aanvraag. We nemen persoonlijk contact met je op over het volledige rapport van je website.'}</p>
         <p style="margin:0 0 12px">Vragen? Bel ons op 020 820 20 22 of beantwoord deze mail.</p>
         <p style="margin:0">Met vriendelijke groet,<br>OnlineLabs<br>Herengracht 221, Amsterdam</p>
       </div>`,
