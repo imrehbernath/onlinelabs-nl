@@ -12,6 +12,7 @@ import AuthorBio from './AuthorBio';
 import CTASection from '../../components/CTASection';
 import TeunBlogBuddy from '../../components/TeunBlogBuddy';
 import WebsiteCalculator from '../../components/WebsiteCalculator';
+import { getAllBlogPostSlugs } from '../../lib/wordpress';
 
 const WP_URL = 'https://cdn.onlinelabs.nl';
 const SITE_URL = 'https://www.onlinelabs.nl';
@@ -502,3 +503,11 @@ export default async function BlogPost({ params }) {
 }
 
 export const revalidate = 86400;
+
+// Zonder generateStaticParams rendert Next deze route bij elk verzoek opnieuw (geen ISR):
+// elke bezoeker en crawler raakt dan WordPress en een hapering daar wordt een 500.
+// Posts worden bij de build gerenderd; nieuwe slugs on-demand en daarna gecachet.
+export async function generateStaticParams() {
+  const slugs = await getAllBlogPostSlugs();
+  return slugs.map((slug) => ({ slug }));
+}

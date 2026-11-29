@@ -305,6 +305,17 @@ const nextConfig = {
         destination: '/blog/10-signalen-dat-je-nieuwe-website-nodig-hebt',
         permanent: true,
       },
+      // GSC 404-export, november 2026
+      {
+        source: '/lokale-seo-voor-bedrijven-10-essentiele-strategieen',
+        destination: '/blog/lokale-seo-voor-bedrijven-10-essentiele-strategieen',
+        permanent: true,
+      },
+      {
+        source: '/seo-trends-2026',
+        destination: '/blog/seo-trends-2026',
+        permanent: true,
+      },
 
       // ============================================
       // BLOG - URL changes (slug updates)
